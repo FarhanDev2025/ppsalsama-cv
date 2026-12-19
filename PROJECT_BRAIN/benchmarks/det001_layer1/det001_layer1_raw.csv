@@ -1,0 +1,31 @@
+image_id,category,description,gt_count,cpu_fp_count,gpu_fp_count,cpu_max_conf,gpu_max_conf,count_match_cpu_gpu,tensor_max_abs_diff_all,tensor_max_abs_diff_coord,tensor_max_abs_diff_prob,tensor_allclose_1e4,tensor_allclose_1e3,scenario_status
+solid_black_0,blank_solid,Uniform constant pixel=0,0,0,0,0.0,0.0,True,0.001587,0.001587,0.0,True,True,PASS
+solid_dark_gray_40,blank_solid,Uniform constant pixel=40,0,0,0,0.0,0.0,True,0.002106,0.002106,0.0,True,True,PASS
+solid_mid_gray_128,blank_solid,Uniform constant pixel=128,0,0,0,0.0,0.0,True,0.001221,0.001221,0.0,True,True,PASS
+solid_light_gray_210,blank_solid,Uniform constant pixel=210,0,0,0,0.0,0.0,True,0.001526,0.001526,0.0,True,True,PASS
+solid_white_255,blank_solid,Uniform constant pixel=255,0,0,0,0.0,0.0,True,0.001434,0.001434,0.0,True,True,PASS
+light_very_dark_tint,lighting_extremes,Very dark tinted frame,0,0,0,0.0,0.0,True,0.010193,0.010193,0.0,True,True,PASS
+light_dim_warm,lighting_extremes,Dim warm tone,0,0,0,0.0,0.0,True,0.003906,0.003906,0.0,True,True,PASS
+light_overexposed,lighting_extremes,Overexposed bright frame,0,0,0,0.0,0.0,True,0.002625,0.002625,0.0,True,True,PASS
+light_vignette_center,lighting_extremes,Bright center vignette,0,0,0,0.0,0.0,True,0.000763,0.000763,0.0,True,True,PASS
+light_inverse_vignette,lighting_extremes,Dark center bright edges,0,0,0,0.0,0.0,True,0.001015,0.001015,0.0,True,True,PASS
+grad_horizontal,lighting_gradients,Horizontal linear gradient,0,0,0,0.0,0.0,True,0.00238,0.00238,0.0,True,True,PASS
+grad_vertical,lighting_gradients,Vertical linear gradient,0,0,0,0.0,0.0,True,0.001633,0.001633,0.0,True,True,PASS
+grad_diagonal,lighting_gradients,Diagonal linear gradient,0,0,0,0.0,0.0,True,0.00119,0.00119,0.0,True,True,PASS
+grad_spotlight_offcenter,lighting_gradients,Off-center radial spotlight,0,0,0,0.0,0.0,True,0.001099,0.001099,0.0,True,True,PASS
+grad_sinusoidal_wave,lighting_gradients,2D sinusoidal lighting wave,0,0,0,0.0,0.0,True,0.000702,0.000702,0.0,True,True,PASS
+geom_checkerboard_32,geometric_patterns,32px checkerboard,0,0,0,0.0,0.0,True,0.000977,0.000977,0.0,True,True,PASS
+geom_checkerboard_96,geometric_patterns,96px checkerboard,0,0,0,0.0,0.0,True,0.001343,0.001343,0.0,True,True,PASS
+geom_skin_tone_ovals,geometric_patterns,Non-face geometric ovals stress test,0,0,0,0.0,0.0,True,0.003296,0.003296,0.0,True,True,PASS
+geom_grid_lines,geometric_patterns,Regular 60px grid lines,0,0,0,0.0,0.0,True,0.003265,0.003265,0.0,True,True,PASS
+geom_random_rectangles,geometric_patterns,Random colored rectangles,0,0,0,0.0,0.0,True,0.001007,0.001007,0.0,True,True,PASS
+tex_uniform_noise,background_textures_noise,Uniform random RGB noise,0,0,0,0.0,0.0,True,0.001953,0.001953,0.0,True,True,PASS
+tex_gaussian_noise,background_textures_noise,Gaussian noise mean=128 std=42,0,0,0,0.0,0.0,True,0.001129,0.001129,0.0,True,True,PASS
+tex_salt_pepper,background_textures_noise,Salt and pepper noise 16%,0,0,0,0.0,0.0,True,0.001251,0.001251,0.0,True,True,PASS
+tex_smooth_perlin_like,background_textures_noise,Smooth low-frequency background texture,0,0,0,0.0,0.0,True,0.001068,0.001068,0.0,True,True,PASS
+tex_brick_wall,background_textures_noise,Synthetic brick wall pattern,0,0,0,0.0,0.0,True,0.000977,0.000977,0.0,True,True,PASS
+contrast_very_low,contrast_variations,Very low contrast texture,0,0,0,0.0,0.0,True,0.001545,0.001545,0.0,True,True,PASS
+contrast_high_vertical_bars,contrast_variations,High-contrast 12px vertical bars,0,0,0,0.0,0.0,True,0.001282,0.001282,0.0,True,True,PASS
+contrast_moire_pattern,contrast_variations,High-contrast Moire interference,0,0,0,0.0,0.0,True,0.000916,0.000916,0.0,True,True,PASS
+contrast_sharp_blocks,contrast_variations,High-contrast sharp color blocks,0,0,0,0.0,0.0,True,0.001099,0.001099,0.0,True,True,PASS
+contrast_bimodal_blobs,contrast_variations,Bimodal black/white high-contrast blobs,0,0,0,0.0,0.0,True,0.001404,0.001404,0.0,True,True,PASS

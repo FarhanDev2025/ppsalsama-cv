@@ -1,0 +1,9 @@
+﻿flatbuffers==25.12.19
+numpy==2.4.6
+onnxruntime==1.32.0
+opencv-python==5.1.0.95
+openvino==2026.5.0
+openvino-telemetry==2026.5.1
+packaging==26.4
+protobuf==7.36.2
+psutil==7.2.2

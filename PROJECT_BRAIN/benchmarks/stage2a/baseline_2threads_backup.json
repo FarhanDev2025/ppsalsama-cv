@@ -1,0 +1,18 @@
+{
+  "note": "Baseline detector threading configuration before Stage 2A candidate 4-thread test. Restore these values in cv_lab/vision.py (FaceDetector.__init__) if regression occurs.",
+  "file": "cv_lab/vision.py",
+  "baseline": {
+    "intra_op_num_threads": 2,
+    "inter_op_num_threads": 1,
+    "info_threads": 2,
+    "provider": "CPUExecutionProvider",
+    "input_size": 640,
+    "confidence_threshold": 0.4,
+    "nms_iou_threshold": 0.45
+  },
+  "candidate_under_test": {
+    "intra_op_num_threads": 4,
+    "inter_op_num_threads": 1,
+    "info_threads": 4
+  }
+}

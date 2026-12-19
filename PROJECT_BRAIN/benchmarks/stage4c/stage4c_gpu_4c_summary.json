@@ -1,0 +1,118 @@
+{
+  "csv": {
+    "file": "stage4c_gpu_4c_20261209_053004.csv",
+    "sha256": "107f723ed1740b96305f81ad402876a4a7d93469dddaecc5747a0ed080797adb",
+    "columns": 26,
+    "total_rows": 2224,
+    "total_duration_s": 139.319,
+    "lab_active_duration_s": 139.319,
+    "non_finite": 0,
+    "max_sum_err": 0.0,
+    "modes": {
+      "lab_active": 2224
+    },
+    "fallbacks": {
+      "False": 2224
+    },
+    "face_counts": {
+      "0": 260,
+      "1": 1964
+    },
+    "preview_fps": 15.9562,
+    "gaps_gt_300_count": 0,
+    "gaps_gt_300_ms": [],
+    "delta_ai_counter": 1905,
+    "ai_fps": 13.6737,
+    "det_all_mean_ms": 55.241,
+    "det_all_p95_ms": 69.509,
+    "trk_all_mean_ms": 2.3963,
+    "trk_all_p95_ms": 5.3227,
+    "active_face_samples": 1621,
+    "det_active_mean_ms": 55.315,
+    "det_active_p95_ms": 70.112,
+    "trk_active_mean_ms": 2.7222,
+    "trk_active_p95_ms": 5.4968,
+    "trk_active_max_ms": 18.1049,
+    "cpu_mean_pct": 201.2,
+    "ram_mean_mb": 261.37,
+    "monitoring_rows": 0,
+    "monitoring_zero_ai_and_tracking": null
+  },
+  "observations": {
+    "file": "stage4c_gpu_4c_20261209_053004_obs.jsonl",
+    "sha256": "602d310231cbc1106ffc18e288e4201965ef3beb3908506763aff98d08323a86",
+    "total_obs_rows": 507,
+    "unique_sessions_count": 1,
+    "sessions_short": [
+      "a212b3f0"
+    ],
+    "tracks_per_session": {
+      "a212b3f0": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "max_track_count": 1,
+    "duplicate_obs_when_single_face": 0,
+    "mode_transitions": [
+      {
+        "t_rel_s": 0.0,
+        "mode": "lab_active",
+        "state": "running"
+      }
+    ],
+    "errors_count": 0,
+    "final_state": "stopped",
+    "track_timeline": [
+      {
+        "t_rel_s": 0.0,
+        "mode": "lab_active",
+        "session": "a212b3f0",
+        "face_count": 1,
+        "track_ids": [
+          "1"
+        ]
+      },
+      {
+        "t_rel_s": 89.297,
+        "mode": "lab_active",
+        "session": "a212b3f0",
+        "face_count": 0,
+        "track_ids": []
+      },
+      {
+        "t_rel_s": 94.531,
+        "mode": "lab_active",
+        "session": "a212b3f0",
+        "face_count": 1,
+        "track_ids": [
+          "2"
+        ]
+      },
+      {
+        "t_rel_s": 106.703,
+        "mode": "lab_active",
+        "session": "a212b3f0",
+        "face_count": 0,
+        "track_ids": []
+      },
+      {
+        "t_rel_s": 118.015,
+        "mode": "lab_active",
+        "session": "a212b3f0",
+        "face_count": 1,
+        "track_ids": [
+          "3"
+        ]
+      },
+      {
+        "t_rel_s": 139.062,
+        "mode": "lab_active",
+        "session": null,
+        "face_count": null,
+        "track_ids": []
+      }
+    ]
+  }
+}

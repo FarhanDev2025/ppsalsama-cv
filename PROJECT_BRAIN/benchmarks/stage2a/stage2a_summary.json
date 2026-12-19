@@ -1,0 +1,361 @@
+{
+  "experiment": "Stage 2A \u2014 Controlled Offline ONNX Runtime CPU Threading Benchmark",
+  "started_at_utc": "2026-12-08T08:09:39.696344+00:00",
+  "finished_at_utc": "2026-12-08T08:12:45.079531+00:00",
+  "hardware_and_runtime": {
+    "cpu_name": "Intel(R) Core(TM) i3-N305",
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "physical_cores": 8,
+    "logical_processors": 8,
+    "ram_total_gb": 7.68,
+    "ram_available_gb_at_end": 0.82,
+    "onnxruntime_version": "1.32.0",
+    "available_providers": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "cpu_temperature_sensor": "UNAVAILABLE via psutil on Windows"
+  },
+  "locked_variables": {
+    "model_file": "yolov8n-face-lindevs.onnx",
+    "model_sha256": "8d0bfb0c3383c5bd7a78dd24ef79a21e2aa456619b6ab5e53867092d1c7dc414",
+    "input_size": 640,
+    "confidence_threshold": 0.4,
+    "nms_iou_threshold": 0.45,
+    "execution_provider": "CPUExecutionProvider",
+    "inter_op_num_threads": 1,
+    "synthetic_frame_shape": [
+      1080,
+      1920,
+      3
+    ],
+    "synthetic_input_seed": 20261208,
+    "input_note": "Deterministic synthetic non-biometric uint8 frame; not a face accuracy test.",
+    "warmup_iterations": 10,
+    "measured_iterations_per_round": 50,
+    "rounds": 3,
+    "round_orders": [
+      [
+        1,
+        2,
+        4,
+        6
+      ],
+      [
+        6,
+        4,
+        2,
+        1
+      ],
+      [
+        2,
+        6,
+        1,
+        4
+      ]
+    ]
+  },
+  "results_by_threads": {
+    "1": {
+      "intra_op_threads": 1,
+      "inter_op_threads": 1,
+      "samples": 150,
+      "preprocess_ms": {
+        "n": 150,
+        "mean": 12.234,
+        "median": 12.326,
+        "p95": 16.698,
+        "min": 6.501,
+        "max": 18.695,
+        "std": 2.749
+      },
+      "inference_ms": {
+        "n": 150,
+        "mean": 466.238,
+        "median": 468.41,
+        "p95": 540.806,
+        "min": 299.844,
+        "max": 635.134,
+        "std": 54.917
+      },
+      "postprocess_ms": {
+        "n": 150,
+        "mean": 0.605,
+        "median": 0.574,
+        "p95": 0.973,
+        "min": 0.308,
+        "max": 2.271,
+        "std": 0.248
+      },
+      "total_ms": {
+        "n": 150,
+        "mean": 479.076,
+        "median": 480.7,
+        "p95": 556.048,
+        "min": 307.571,
+        "max": 650.95,
+        "std": 55.985
+      },
+      "throughput_fps_from_mean_total": 2.0874,
+      "throughput_fps_from_mean_inference": 2.1448,
+      "process_cpu_percent": {
+        "n": 150,
+        "mean": 91.093,
+        "median": 92.8,
+        "p95": 100.1,
+        "min": 74.3,
+        "max": 106.6,
+        "std": 6.594
+      },
+      "rss_mb": {
+        "n": 150,
+        "mean": 161.882,
+        "median": 156.957,
+        "p95": 172.092,
+        "min": 155.676,
+        "max": 172.242,
+        "std": 7.234
+      },
+      "per_round_mean_total_ms": {
+        "round_1": 488.923,
+        "round_2": 438.335,
+        "round_3": 509.971
+      },
+      "numerical_consistency_vs_2t": {
+        "max_abs_diff": 0.0,
+        "allclose_rtol1e4_atol1e4": true,
+        "detections_count_unique": [
+          0
+        ],
+        "reference_detections_count": 0
+      }
+    },
+    "2": {
+      "intra_op_threads": 2,
+      "inter_op_threads": 1,
+      "samples": 150,
+      "preprocess_ms": {
+        "n": 150,
+        "mean": 10.794,
+        "median": 10.47,
+        "p95": 18.753,
+        "min": 5.155,
+        "max": 30.349,
+        "std": 4.081
+      },
+      "inference_ms": {
+        "n": 150,
+        "mean": 209.724,
+        "median": 212.125,
+        "p95": 261.224,
+        "min": 147.708,
+        "max": 376.479,
+        "std": 37.304
+      },
+      "postprocess_ms": {
+        "n": 150,
+        "mean": 0.549,
+        "median": 0.468,
+        "p95": 0.993,
+        "min": 0.313,
+        "max": 2.631,
+        "std": 0.328
+      },
+      "total_ms": {
+        "n": 150,
+        "mean": 221.067,
+        "median": 222.641,
+        "p95": 276.566,
+        "min": 153.361,
+        "max": 398.984,
+        "std": 39.498
+      },
+      "throughput_fps_from_mean_total": 4.5235,
+      "throughput_fps_from_mean_inference": 4.7682,
+      "process_cpu_percent": {
+        "n": 150,
+        "mean": 184.973,
+        "median": 184.7,
+        "p95": 213.325,
+        "min": 103.9,
+        "max": 245.3,
+        "std": 18.849
+      },
+      "rss_mb": {
+        "n": 150,
+        "mean": 162.67,
+        "median": 157.404,
+        "p95": 173.385,
+        "min": 157.031,
+        "max": 173.395,
+        "std": 7.589
+      },
+      "per_round_mean_total_ms": {
+        "round_1": 255.197,
+        "round_2": 197.061,
+        "round_3": 210.941
+      },
+      "numerical_consistency_vs_2t": {
+        "max_abs_diff": 0.0,
+        "allclose_rtol1e4_atol1e4": true,
+        "detections_count_unique": [
+          0
+        ],
+        "reference_detections_count": 0
+      }
+    },
+    "4": {
+      "intra_op_threads": 4,
+      "inter_op_threads": 1,
+      "samples": 150,
+      "preprocess_ms": {
+        "n": 150,
+        "mean": 10.21,
+        "median": 10.445,
+        "p95": 15.305,
+        "min": 4.993,
+        "max": 25.887,
+        "std": 3.692
+      },
+      "inference_ms": {
+        "n": 150,
+        "mean": 127.664,
+        "median": 135.883,
+        "p95": 172.394,
+        "min": 79.654,
+        "max": 209.095,
+        "std": 28.227
+      },
+      "postprocess_ms": {
+        "n": 150,
+        "mean": 0.551,
+        "median": 0.547,
+        "p95": 0.916,
+        "min": 0.319,
+        "max": 1.962,
+        "std": 0.238
+      },
+      "total_ms": {
+        "n": 150,
+        "mean": 138.425,
+        "median": 148.827,
+        "p95": 182.763,
+        "min": 86.145,
+        "max": 217.721,
+        "std": 30.953
+      },
+      "throughput_fps_from_mean_total": 7.2241,
+      "throughput_fps_from_mean_inference": 7.8331,
+      "process_cpu_percent": {
+        "n": 150,
+        "mean": 366.887,
+        "median": 368.2,
+        "p95": 448.8,
+        "min": 240.4,
+        "max": 470.4,
+        "std": 48.949
+      },
+      "rss_mb": {
+        "n": 150,
+        "mean": 160.923,
+        "median": 157.211,
+        "p95": 174.074,
+        "min": 143.664,
+        "max": 174.078,
+        "std": 9.621
+      },
+      "per_round_mean_total_ms": {
+        "round_1": 151.562,
+        "round_2": 102.998,
+        "round_3": 160.715
+      },
+      "numerical_consistency_vs_2t": {
+        "max_abs_diff": 0.0,
+        "allclose_rtol1e4_atol1e4": true,
+        "detections_count_unique": [
+          0
+        ],
+        "reference_detections_count": 0
+      }
+    },
+    "6": {
+      "intra_op_threads": 6,
+      "inter_op_threads": 1,
+      "samples": 150,
+      "preprocess_ms": {
+        "n": 150,
+        "mean": 9.825,
+        "median": 9.64,
+        "p95": 13.318,
+        "min": 5.379,
+        "max": 17.07,
+        "std": 2.16
+      },
+      "inference_ms": {
+        "n": 150,
+        "mean": 97.279,
+        "median": 98.808,
+        "p95": 139.152,
+        "min": 55.93,
+        "max": 310.155,
+        "std": 29.808
+      },
+      "postprocess_ms": {
+        "n": 150,
+        "mean": 0.476,
+        "median": 0.391,
+        "p95": 0.793,
+        "min": 0.308,
+        "max": 2.557,
+        "std": 0.25
+      },
+      "total_ms": {
+        "n": 150,
+        "mean": 107.579,
+        "median": 108.91,
+        "p95": 152.534,
+        "min": 63.028,
+        "max": 321.618,
+        "std": 30.384
+      },
+      "throughput_fps_from_mean_total": 9.2955,
+      "throughput_fps_from_mean_inference": 10.2797,
+      "process_cpu_percent": {
+        "n": 150,
+        "mean": 529.442,
+        "median": 525.0,
+        "p95": 677.385,
+        "min": 272.4,
+        "max": 730.8,
+        "std": 87.266
+      },
+      "rss_mb": {
+        "n": 150,
+        "mean": 163.121,
+        "median": 157.348,
+        "p95": 173.443,
+        "min": 156.543,
+        "max": 173.961,
+        "std": 7.996
+      },
+      "per_round_mean_total_ms": {
+        "round_1": 117.473,
+        "round_2": 86.543,
+        "round_3": 118.72
+      },
+      "numerical_consistency_vs_2t": {
+        "max_abs_diff": 0.0,
+        "allclose_rtol1e4_atol1e4": true,
+        "detections_count_unique": [
+          0
+        ],
+        "reference_detections_count": 0
+      }
+    }
+  },
+  "artifacts": {
+    "raw_csv": "PROJECT_BRAIN\\benchmarks\\stage2a\\stage2a_raw.csv",
+    "summary_json": "PROJECT_BRAIN\\benchmarks\\stage2a\\stage2a_summary.json"
+  }
+}

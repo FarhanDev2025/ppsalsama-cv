@@ -1,0 +1,148 @@
+{
+  "scenario": "cam011_stop_cycles",
+  "recorded_at_utc": "2026-12-18T11:13:58.169524+00:00",
+  "initial_cutoff_ts": "2026-12-18T11:06:51.347657+00:00",
+  "target_cycles": 3,
+  "cycles": [
+    {
+      "cycle": 1,
+      "start_at_utc": "2026-12-18T11:13:02.264011+00:00",
+      "last_running_at_utc": "2026-12-18T11:13:21.842594+00:00",
+      "stop_pending_at_utc": null,
+      "stopped_at_utc": "2026-12-18T11:13:21.972376+00:00",
+      "active_run_s": 19.579,
+      "stop_transition_upper_ms": 140.0,
+      "stop_pending_observed": false,
+      "seen_running": true,
+      "proc_at_stop": 269,
+      "proc_after_2s": 269,
+      "proc_frozen": true,
+      "ai_at_stop": 55,
+      "ai_after_2s": 55,
+      "ai_frozen": true,
+      "ai_delta_in_cycle": 55,
+      "proc_delta_in_cycle": 269,
+      "max_active_tracks_in_cycle": 1,
+      "observation_cleared_on_stop": true,
+      "preview_http_at_stop": 503,
+      "preview_http_after_2s": 503,
+      "rss_mb_after_2s": 171.33203125,
+      "cpu_pct_after_2s": 272.8,
+      "errors": [],
+      "fallback_seen": false,
+      "recent_events": [
+        {
+          "at": "2026-12-18T10:51:30.632523+00:00",
+          "message": "Camera opened; anonymous track namespace reset"
+        },
+        {
+          "at": "2026-12-18T10:57:53.899133+00:00",
+          "message": "Camera opened; anonymous track namespace reset"
+        },
+        {
+          "at": "2026-12-18T11:05:31.829405+00:00",
+          "message": "Camera opened; anonymous track namespace reset"
+        },
+        {
+          "at": "2026-12-18T11:13:04.835292+00:00",
+          "message": "Camera opened; anonymous track namespace reset"
+        }
+      ]
+    },
+    {
+      "cycle": 2,
+      "start_at_utc": "2026-12-18T11:13:31.033016+00:00",
+      "last_running_at_utc": "2026-12-18T11:13:42.055252+00:00",
+      "stop_pending_at_utc": null,
+      "stopped_at_utc": "2026-12-18T11:13:42.192278+00:00",
+      "active_run_s": 11.015,
+      "stop_transition_upper_ms": 141.0,
+      "stop_pending_observed": false,
+      "seen_running": true,
+      "proc_at_stop": 134,
+      "proc_after_2s": 134,
+      "proc_frozen": true,
+      "ai_at_stop": 27,
+      "ai_after_2s": 27,
+      "ai_frozen": true,
+      "ai_delta_in_cycle": 27,
+      "proc_delta_in_cycle": 134,
+      "max_active_tracks_in_cycle": 1,
+      "observation_cleared_on_stop": true,
+      "preview_http_at_stop": 503,
+      "preview_http_after_2s": 503,
+      "rss_mb_after_2s": 172.79296875,
+      "cpu_pct_after_2s": 372.0,
+      "errors": [],
+      "fallback_seen": false,
+      "recent_events": [
+        {
+          "at": "2026-12-18T10:57:53.899133+00:00",
+          "message": "Camera opened; anonymous track namespace reset"
+        },
+        {
+          "at": "2026-12-18T11:05:31.829405+00:00",
+          "message": "Camera opened; anonymous track namespace reset"
+        },
+        {
+          "at": "2026-12-18T11:13:04.835292+00:00",
+          "message": "Camera opened; anonymous track namespace reset"
+        },
+        {
+          "at": "2026-12-18T11:13:33.369185+00:00",
+          "message": "Camera opened; anonymous track namespace reset"
+        }
+      ]
+    },
+    {
+      "cycle": 3,
+      "start_at_utc": "2026-12-18T11:13:45.741277+00:00",
+      "last_running_at_utc": "2026-12-18T11:13:55.815079+00:00",
+      "stop_pending_at_utc": null,
+      "stopped_at_utc": "2026-12-18T11:13:55.941865+00:00",
+      "active_run_s": 10.078,
+      "stop_transition_upper_ms": 125.0,
+      "stop_pending_observed": false,
+      "seen_running": true,
+      "proc_at_stop": 123,
+      "proc_after_2s": 123,
+      "proc_frozen": true,
+      "ai_at_stop": 24,
+      "ai_after_2s": 24,
+      "ai_frozen": true,
+      "ai_delta_in_cycle": 24,
+      "proc_delta_in_cycle": 123,
+      "max_active_tracks_in_cycle": 1,
+      "observation_cleared_on_stop": true,
+      "preview_http_at_stop": 503,
+      "preview_http_after_2s": 503,
+      "rss_mb_after_2s": 173.59765625,
+      "cpu_pct_after_2s": 266.0,
+      "errors": [],
+      "fallback_seen": false,
+      "recent_events": [
+        {
+          "at": "2026-12-18T11:05:31.829405+00:00",
+          "message": "Camera opened; anonymous track namespace reset"
+        },
+        {
+          "at": "2026-12-18T11:13:04.835292+00:00",
+          "message": "Camera opened; anonymous track namespace reset"
+        },
+        {
+          "at": "2026-12-18T11:13:33.369185+00:00",
+          "message": "Camera opened; anonymous track namespace reset"
+        },
+        {
+          "at": "2026-12-18T11:13:47.928295+00:00",
+          "message": "Camera opened; anonymous track namespace reset"
+        }
+      ]
+    }
+  ],
+  "csv_path": "c:\\Users\\MAHTUM\\Documents\\Codex\\2026-12-08\\files-pasted-by-the-user-master\\outputs\\Pesantren_AI_Computer_Vision\\PROJECT_BRAIN\\benchmarks\\d061\\d061_cam011_stop_cycles_20261218_181035.csv",
+  "csv_rows": 506,
+  "csv_sha256": "2be1839539816a8114d914d7b1f096522225c42256e0acd4126a5a07656ea963",
+  "jsonl_path": "c:\\Users\\MAHTUM\\Documents\\Codex\\2026-12-08\\files-pasted-by-the-user-master\\outputs\\Pesantren_AI_Computer_Vision\\PROJECT_BRAIN\\benchmarks\\d061\\d061_cam011_stop_cycles_20261218_181035.jsonl",
+  "jsonl_sha256": "43872112668f8fac148bd7d7b4dd101bb062fb7d3a4c597d58bc21a4c931c4f8"
+}

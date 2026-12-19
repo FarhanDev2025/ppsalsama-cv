@@ -1,0 +1,911 @@
+{
+  "dataset": "WIDER FACE official validation split (val)",
+  "license": "CC BY-NC-ND 4.0 (non-commercial research; stored locally outside Git)",
+  "seed": 20261208,
+  "total_val_images_parsed": 3226,
+  "selected_images": 150,
+  "per_scenario": 30,
+  "invalid_annotation_policy": "WIDER FACE invalid==1 faces are excluded from valid GT and treated as ignore regions (unmatched detections overlapping invalid==1 at IoU>=threshold are logged in ignored_on_invalid rather than penalized as FP).",
+  "samples": [
+    {
+      "scenario": "S2_single_frontal_clean",
+      "rel_path": "13--Interview/13_Interview_Interview_On_Location_13_426.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S2_single_frontal_clean",
+      "rel_path": "13--Interview/13_Interview_Interview_Sequences_13_691.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S2_single_frontal_clean",
+      "rel_path": "15--Stock_Market/15_Stock_Market_Stock_Market_15_301.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S2_single_frontal_clean",
+      "rel_path": "15--Stock_Market/15_Stock_Market_Stock_Market_15_781.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S2_single_frontal_clean",
+      "rel_path": "16--Award_Ceremony/16_Award_Ceremony_Awards_Ceremony_16_135.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S2_single_frontal_clean",
+      "rel_path": "16--Award_Ceremony/16_Award_Ceremony_Awards_Ceremony_16_447.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S2_single_frontal_clean",
+      "rel_path": "24--Soldier_Firing/24_Soldier_Firing_Soldier_Firing_24_268.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S2_single_frontal_clean",
+      "rel_path": "27--Spa/27_Spa_Spa_27_782.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S2_single_frontal_clean",
+      "rel_path": "29--Students_Schoolkids/29_Students_Schoolkids_Students_Schoolkids_29_312.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S2_single_frontal_clean",
+      "rel_path": "31--Waiter_Waitress/31_Waiter_Waitress_Waiter_Waitress_31_267.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S2_single_frontal_clean",
+      "rel_path": "31--Waiter_Waitress/31_Waiter_Waitress_Waiter_Waitress_31_888.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S2_single_frontal_clean",
+      "rel_path": "32--Worker_Laborer/32_Worker_Laborer_Worker_Laborer_32_116.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S2_single_frontal_clean",
+      "rel_path": "32--Worker_Laborer/32_Worker_Laborer_Worker_Laborer_32_434.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S2_single_frontal_clean",
+      "rel_path": "32--Worker_Laborer/32_Worker_Laborer_Worker_Laborer_32_594.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S2_single_frontal_clean",
+      "rel_path": "35--Basketball/35_Basketball_playingbasketball_35_644.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S2_single_frontal_clean",
+      "rel_path": "39--Ice_Skating/39_Ice_Skating_iceskiing_39_416.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S2_single_frontal_clean",
+      "rel_path": "41--Swimming/41_Swimming_Swimmer_41_232.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S2_single_frontal_clean",
+      "rel_path": "41--Swimming/41_Swimming_Swimmer_41_659.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S2_single_frontal_clean",
+      "rel_path": "43--Row_Boat/43_Row_Boat_Canoe_43_1047.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S2_single_frontal_clean",
+      "rel_path": "46--Jockey/46_Jockey_Jockey_46_259.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S2_single_frontal_clean",
+      "rel_path": "48--Parachutist_Paratrooper/48_Parachutist_Paratrooper_Parachutist_Paratrooper_48_122.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S2_single_frontal_clean",
+      "rel_path": "49--Greeting/49_Greeting_peoplegreeting_49_124.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S2_single_frontal_clean",
+      "rel_path": "51--Dresses/51_Dresses_wearingdress_51_13.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S2_single_frontal_clean",
+      "rel_path": "51--Dresses/51_Dresses_wearingdress_51_580.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S2_single_frontal_clean",
+      "rel_path": "52--Photographers/52_Photographers_taketouristphotos_52_97.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S2_single_frontal_clean",
+      "rel_path": "56--Voter/56_Voter_peoplevoting_56_103.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S2_single_frontal_clean",
+      "rel_path": "56--Voter/56_Voter_peoplevoting_56_712.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S2_single_frontal_clean",
+      "rel_path": "59--people--driving--car/59_peopledrivingcar_peopledrivingcar_59_229.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S2_single_frontal_clean",
+      "rel_path": "59--people--driving--car/59_peopledrivingcar_peopledrivingcar_59_357.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S2_single_frontal_clean",
+      "rel_path": "61--Street_Battle/61_Street_Battle_streetfight_61_521.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S3_illumination_extreme",
+      "rel_path": "10--People_Marching/10_People_Marching_People_Marching_2_430.jpg",
+      "valid_gt_count": 9,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S3_illumination_extreme",
+      "rel_path": "10--People_Marching/10_People_Marching_People_Marching_2_577.jpg",
+      "valid_gt_count": 2,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S3_illumination_extreme",
+      "rel_path": "12--Group/12_Group_Large_Group_12_Group_Large_Group_12_495.jpg",
+      "valid_gt_count": 5,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S3_illumination_extreme",
+      "rel_path": "12--Group/12_Group_Team_Organized_Group_12_Group_Team_Organized_Group_12_536.jpg",
+      "valid_gt_count": 3,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S3_illumination_extreme",
+      "rel_path": "13--Interview/13_Interview_Interview_2_People_Visible_13_475.jpg",
+      "valid_gt_count": 2,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S3_illumination_extreme",
+      "rel_path": "13--Interview/13_Interview_Interview_On_Location_13_791.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S3_illumination_extreme",
+      "rel_path": "13--Interview/13_Interview_Interview_Sequences_13_764.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S3_illumination_extreme",
+      "rel_path": "13--Interview/13_Interview_Interview_Sequences_13_973.jpg",
+      "valid_gt_count": 2,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S3_illumination_extreme",
+      "rel_path": "21--Festival/21_Festival_Festival_21_97.jpg",
+      "valid_gt_count": 5,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S3_illumination_extreme",
+      "rel_path": "33--Running/33_Running_Running_33_475.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S3_illumination_extreme",
+      "rel_path": "35--Basketball/35_Basketball_Basketball_35_304.jpg",
+      "valid_gt_count": 3,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S3_illumination_extreme",
+      "rel_path": "35--Basketball/35_Basketball_playingbasketball_35_219.jpg",
+      "valid_gt_count": 9,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S3_illumination_extreme",
+      "rel_path": "35--Basketball/35_Basketball_playingbasketball_35_248.jpg",
+      "valid_gt_count": 10,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S3_illumination_extreme",
+      "rel_path": "37--Soccer/37_Soccer_Soccer_37_74.jpg",
+      "valid_gt_count": 2,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S3_illumination_extreme",
+      "rel_path": "37--Soccer/37_Soccer_soccer_ball_37_150.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S3_illumination_extreme",
+      "rel_path": "37--Soccer/37_Soccer_soccer_ball_37_720.jpg",
+      "valid_gt_count": 6,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S3_illumination_extreme",
+      "rel_path": "39--Ice_Skating/39_Ice_Skating_iceskiing_39_668.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S3_illumination_extreme",
+      "rel_path": "42--Car_Racing/42_Car_Racing_Car_Racing_42_602.jpg",
+      "valid_gt_count": 6,
+      "invalid_gt_count": 2
+    },
+    {
+      "scenario": "S3_illumination_extreme",
+      "rel_path": "44--Aerobics/44_Aerobics_Aerobics_44_337.jpg",
+      "valid_gt_count": 2,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S3_illumination_extreme",
+      "rel_path": "44--Aerobics/44_Aerobics_Aerobics_44_339.jpg",
+      "valid_gt_count": 6,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S3_illumination_extreme",
+      "rel_path": "44--Aerobics/44_Aerobics_Aerobics_44_919.jpg",
+      "valid_gt_count": 4,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S3_illumination_extreme",
+      "rel_path": "45--Balloonist/45_Balloonist_Balloonist_45_685.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S3_illumination_extreme",
+      "rel_path": "47--Matador_Bullfighter/47_Matador_Bullfighter_matadorbullfighting_47_812.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S3_illumination_extreme",
+      "rel_path": "55--Sports_Coach_Trainer/55_Sports_Coach_Trainer_sportcoaching_55_1013.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S3_illumination_extreme",
+      "rel_path": "55--Sports_Coach_Trainer/55_Sports_Coach_Trainer_sportcoaching_55_130.jpg",
+      "valid_gt_count": 4,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S3_illumination_extreme",
+      "rel_path": "55--Sports_Coach_Trainer/55_Sports_Coach_Trainer_sportcoaching_55_620.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S3_illumination_extreme",
+      "rel_path": "56--Voter/56_Voter_peoplevoting_56_714.jpg",
+      "valid_gt_count": 5,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S3_illumination_extreme",
+      "rel_path": "57--Angler/57_Angler_peoplefishing_57_515.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S3_illumination_extreme",
+      "rel_path": "58--Hockey/58_Hockey_icehockey_puck_58_467.jpg",
+      "valid_gt_count": 2,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S3_illumination_extreme",
+      "rel_path": "9--Press_Conference/9_Press_Conference_Press_Conference_9_872.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S4_small_faces",
+      "rel_path": "11--Meeting/11_Meeting_Meeting_11_Meeting_Meeting_11_468.jpg",
+      "valid_gt_count": 4,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S4_small_faces",
+      "rel_path": "18--Concerts/18_Concerts_Concerts_18_554.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S4_small_faces",
+      "rel_path": "2--Demonstration/2_Demonstration_Demonstration_Or_Protest_2_30.jpg",
+      "valid_gt_count": 4,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S4_small_faces",
+      "rel_path": "2--Demonstration/2_Demonstration_Protesters_2_204.jpg",
+      "valid_gt_count": 5,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S4_small_faces",
+      "rel_path": "22--Picnic/22_Picnic_Picnic_22_290.jpg",
+      "valid_gt_count": 4,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S4_small_faces",
+      "rel_path": "24--Soldier_Firing/24_Soldier_Firing_Soldier_Firing_24_763.jpg",
+      "valid_gt_count": 4,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S4_small_faces",
+      "rel_path": "25--Soldier_Patrol/25_Soldier_Patrol_Soldier_Patrol_25_374.jpg",
+      "valid_gt_count": 3,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S4_small_faces",
+      "rel_path": "26--Soldier_Drilling/26_Soldier_Drilling_Soldiers_Drilling_26_31.jpg",
+      "valid_gt_count": 5,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S4_small_faces",
+      "rel_path": "26--Soldier_Drilling/26_Soldier_Drilling_Soldiers_Drilling_26_405.jpg",
+      "valid_gt_count": 4,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S4_small_faces",
+      "rel_path": "26--Soldier_Drilling/26_Soldier_Drilling_Soldiers_Drilling_26_64.jpg",
+      "valid_gt_count": 5,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S4_small_faces",
+      "rel_path": "29--Students_Schoolkids/29_Students_Schoolkids_Students_Schoolkids_29_491.jpg",
+      "valid_gt_count": 3,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S4_small_faces",
+      "rel_path": "33--Running/33_Running_Running_33_411.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S4_small_faces",
+      "rel_path": "34--Baseball/34_Baseball_Baseball_34_560.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S4_small_faces",
+      "rel_path": "35--Basketball/35_Basketball_playingbasketball_35_19.jpg",
+      "valid_gt_count": 2,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S4_small_faces",
+      "rel_path": "35--Basketball/35_Basketball_playingbasketball_35_405.jpg",
+      "valid_gt_count": 5,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S4_small_faces",
+      "rel_path": "35--Basketball/35_Basketball_playingbasketball_35_431.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S4_small_faces",
+      "rel_path": "37--Soccer/37_Soccer_soccer_ball_37_171.jpg",
+      "valid_gt_count": 2,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S4_small_faces",
+      "rel_path": "39--Ice_Skating/39_Ice_Skating_iceskiing_39_349.jpg",
+      "valid_gt_count": 2,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S4_small_faces",
+      "rel_path": "39--Ice_Skating/39_Ice_Skating_iceskiing_39_541.jpg",
+      "valid_gt_count": 3,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S4_small_faces",
+      "rel_path": "39--Ice_Skating/39_Ice_Skating_iceskiing_39_855.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S4_small_faces",
+      "rel_path": "43--Row_Boat/43_Row_Boat_Rowboat_43_688.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S4_small_faces",
+      "rel_path": "43--Row_Boat/43_Row_Boat_Rowboat_43_758.jpg",
+      "valid_gt_count": 2,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S4_small_faces",
+      "rel_path": "5--Car_Accident/5_Car_Accident_Car_Crash_5_365.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S4_small_faces",
+      "rel_path": "5--Car_Accident/5_Car_Accident_Car_Crash_5_475.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S4_small_faces",
+      "rel_path": "51--Dresses/51_Dresses_wearingdress_51_830.jpg",
+      "valid_gt_count": 5,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S4_small_faces",
+      "rel_path": "52--Photographers/52_Photographers_taketouristphotos_52_487.jpg",
+      "valid_gt_count": 3,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S4_small_faces",
+      "rel_path": "53--Raid/53_Raid_policeraid_53_107.jpg",
+      "valid_gt_count": 2,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S4_small_faces",
+      "rel_path": "54--Rescue/54_Rescue_rescuepeople_54_493.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S4_small_faces",
+      "rel_path": "54--Rescue/54_Rescue_rescuepeople_54_924.jpg",
+      "valid_gt_count": 4,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S4_small_faces",
+      "rel_path": "58--Hockey/58_Hockey_icehockey_puck_58_553.jpg",
+      "valid_gt_count": 5,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S5_occlusion_and_pose",
+      "rel_path": "0--Parade/0_Parade_marchingband_1_1004.jpg",
+      "valid_gt_count": 8,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S5_occlusion_and_pose",
+      "rel_path": "11--Meeting/11_Meeting_Meeting_11_Meeting_Meeting_11_108.jpg",
+      "valid_gt_count": 2,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S5_occlusion_and_pose",
+      "rel_path": "11--Meeting/11_Meeting_Meeting_11_Meeting_Meeting_11_639.jpg",
+      "valid_gt_count": 5,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S5_occlusion_and_pose",
+      "rel_path": "12--Group/12_Group_Group_12_Group_Group_12_478.jpg",
+      "valid_gt_count": 5,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S5_occlusion_and_pose",
+      "rel_path": "12--Group/12_Group_Team_Organized_Group_12_Group_Team_Organized_Group_12_313.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S5_occlusion_and_pose",
+      "rel_path": "13--Interview/13_Interview_Interview_Sequences_13_92.jpg",
+      "valid_gt_count": 2,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S5_occlusion_and_pose",
+      "rel_path": "17--Ceremony/17_Ceremony_Ceremony_17_211.jpg",
+      "valid_gt_count": 9,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S5_occlusion_and_pose",
+      "rel_path": "2--Demonstration/2_Demonstration_Demonstration_Or_Protest_2_282.jpg",
+      "valid_gt_count": 2,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S5_occlusion_and_pose",
+      "rel_path": "2--Demonstration/2_Demonstration_Demonstration_Or_Protest_2_450.jpg",
+      "valid_gt_count": 10,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S5_occlusion_and_pose",
+      "rel_path": "20--Family_Group/20_Family_Group_Family_Group_20_193.jpg",
+      "valid_gt_count": 3,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S5_occlusion_and_pose",
+      "rel_path": "23--Shoppers/23_Shoppers_Shoppers_23_599.jpg",
+      "valid_gt_count": 5,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S5_occlusion_and_pose",
+      "rel_path": "23--Shoppers/23_Shoppers_Shoppers_23_60.jpg",
+      "valid_gt_count": 9,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S5_occlusion_and_pose",
+      "rel_path": "24--Soldier_Firing/24_Soldier_Firing_Soldier_Firing_24_133.jpg",
+      "valid_gt_count": 2,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S5_occlusion_and_pose",
+      "rel_path": "24--Soldier_Firing/24_Soldier_Firing_Soldier_Firing_24_644.jpg",
+      "valid_gt_count": 6,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S5_occlusion_and_pose",
+      "rel_path": "24--Soldier_Firing/24_Soldier_Firing_Soldier_Firing_24_901.jpg",
+      "valid_gt_count": 5,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S5_occlusion_and_pose",
+      "rel_path": "3--Riot/3_Riot_Riot_3_186.jpg",
+      "valid_gt_count": 5,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S5_occlusion_and_pose",
+      "rel_path": "34--Baseball/34_Baseball_Baseball_34_143.jpg",
+      "valid_gt_count": 5,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S5_occlusion_and_pose",
+      "rel_path": "34--Baseball/34_Baseball_Baseball_34_756.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S5_occlusion_and_pose",
+      "rel_path": "35--Basketball/35_Basketball_basketballgame_ball_35_309.jpg",
+      "valid_gt_count": 4,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S5_occlusion_and_pose",
+      "rel_path": "35--Basketball/35_Basketball_playingbasketball_35_555.jpg",
+      "valid_gt_count": 2,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S5_occlusion_and_pose",
+      "rel_path": "36--Football/36_Football_americanfootball_ball_36_162.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S5_occlusion_and_pose",
+      "rel_path": "36--Football/36_Football_americanfootball_ball_36_373.jpg",
+      "valid_gt_count": 2,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S5_occlusion_and_pose",
+      "rel_path": "37--Soccer/37_Soccer_soccer_ball_37_479.jpg",
+      "valid_gt_count": 3,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S5_occlusion_and_pose",
+      "rel_path": "38--Tennis/38_Tennis_Tennis_38_501.jpg",
+      "valid_gt_count": 4,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S5_occlusion_and_pose",
+      "rel_path": "43--Row_Boat/43_Row_Boat_Rowboat_43_717.jpg",
+      "valid_gt_count": 2,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S5_occlusion_and_pose",
+      "rel_path": "44--Aerobics/44_Aerobics_Aerobics_44_578.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S5_occlusion_and_pose",
+      "rel_path": "44--Aerobics/44_Aerobics_Aerobics_44_707.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S5_occlusion_and_pose",
+      "rel_path": "52--Photographers/52_Photographers_photographertakingphoto_52_76.jpg",
+      "valid_gt_count": 1,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S5_occlusion_and_pose",
+      "rel_path": "56--Voter/56_Voter_peoplevoting_56_723.jpg",
+      "valid_gt_count": 5,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S5_occlusion_and_pose",
+      "rel_path": "61--Street_Battle/61_Street_Battle_streetfight_61_155.jpg",
+      "valid_gt_count": 2,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S6_multi_face",
+      "rel_path": "0--Parade/0_Parade_Parade_0_906.jpg",
+      "valid_gt_count": 5,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S6_multi_face",
+      "rel_path": "0--Parade/0_Parade_marchingband_1_360.jpg",
+      "valid_gt_count": 15,
+      "invalid_gt_count": 1
+    },
+    {
+      "scenario": "S6_multi_face",
+      "rel_path": "10--People_Marching/10_People_Marching_People_Marching_10_People_Marching_People_Marching_10_848.jpg",
+      "valid_gt_count": 10,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S6_multi_face",
+      "rel_path": "10--People_Marching/10_People_Marching_People_Marching_2_433.jpg",
+      "valid_gt_count": 4,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S6_multi_face",
+      "rel_path": "11--Meeting/11_Meeting_Meeting_11_Meeting_Meeting_11_349.jpg",
+      "valid_gt_count": 15,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S6_multi_face",
+      "rel_path": "12--Group/12_Group_Large_Group_12_Group_Large_Group_12_575.jpg",
+      "valid_gt_count": 9,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S6_multi_face",
+      "rel_path": "17--Ceremony/17_Ceremony_Ceremony_17_592.jpg",
+      "valid_gt_count": 13,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S6_multi_face",
+      "rel_path": "2--Demonstration/2_Demonstration_Demonstration_Or_Protest_2_430.jpg",
+      "valid_gt_count": 13,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S6_multi_face",
+      "rel_path": "2--Demonstration/2_Demonstration_Political_Rally_2_752.jpg",
+      "valid_gt_count": 6,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S6_multi_face",
+      "rel_path": "2--Demonstration/2_Demonstration_Political_Rally_2_90.jpg",
+      "valid_gt_count": 12,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S6_multi_face",
+      "rel_path": "20--Family_Group/20_Family_Group_Family_Group_20_483.jpg",
+      "valid_gt_count": 6,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S6_multi_face",
+      "rel_path": "21--Festival/21_Festival_Festival_21_225.jpg",
+      "valid_gt_count": 8,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S6_multi_face",
+      "rel_path": "23--Shoppers/23_Shoppers_Shoppers_23_22.jpg",
+      "valid_gt_count": 8,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S6_multi_face",
+      "rel_path": "28--Sports_Fan/28_Sports_Fan_Sports_Fan_28_327.jpg",
+      "valid_gt_count": 14,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S6_multi_face",
+      "rel_path": "3--Riot/3_Riot_Riot_3_393.jpg",
+      "valid_gt_count": 13,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S6_multi_face",
+      "rel_path": "30--Surgeons/30_Surgeons_Surgeons_30_160.jpg",
+      "valid_gt_count": 3,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S6_multi_face",
+      "rel_path": "32--Worker_Laborer/32_Worker_Laborer_Worker_Laborer_32_932.jpg",
+      "valid_gt_count": 14,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S6_multi_face",
+      "rel_path": "38--Tennis/38_Tennis_Tennis_38_580.jpg",
+      "valid_gt_count": 13,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S6_multi_face",
+      "rel_path": "40--Gymnastics/40_Gymnastics_Gymnastics_40_698.jpg",
+      "valid_gt_count": 9,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S6_multi_face",
+      "rel_path": "44--Aerobics/44_Aerobics_Aerobics_44_216.jpg",
+      "valid_gt_count": 14,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S6_multi_face",
+      "rel_path": "48--Parachutist_Paratrooper/48_Parachutist_Paratrooper_Parachutist_Paratrooper_48_814.jpg",
+      "valid_gt_count": 7,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S6_multi_face",
+      "rel_path": "51--Dresses/51_Dresses_wearingdress_51_739.jpg",
+      "valid_gt_count": 13,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S6_multi_face",
+      "rel_path": "53--Raid/53_Raid_policeraid_53_54.jpg",
+      "valid_gt_count": 4,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S6_multi_face",
+      "rel_path": "53--Raid/53_Raid_policeraid_53_599.jpg",
+      "valid_gt_count": 15,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S6_multi_face",
+      "rel_path": "54--Rescue/54_Rescue_rescuepeople_54_143.jpg",
+      "valid_gt_count": 3,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S6_multi_face",
+      "rel_path": "58--Hockey/58_Hockey_icehockey_puck_58_753.jpg",
+      "valid_gt_count": 5,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S6_multi_face",
+      "rel_path": "59--people--driving--car/59_peopledrivingcar_peopledrivingcar_59_704.jpg",
+      "valid_gt_count": 8,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S6_multi_face",
+      "rel_path": "61--Street_Battle/61_Street_Battle_streetfight_61_936.jpg",
+      "valid_gt_count": 7,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S6_multi_face",
+      "rel_path": "7--Cheering/7_Cheering_Cheering_7_195.jpg",
+      "valid_gt_count": 9,
+      "invalid_gt_count": 0
+    },
+    {
+      "scenario": "S6_multi_face",
+      "rel_path": "9--Press_Conference/9_Press_Conference_Press_Conference_9_100.jpg",
+      "valid_gt_count": 3,
+      "invalid_gt_count": 0
+    }
+  ]
+}

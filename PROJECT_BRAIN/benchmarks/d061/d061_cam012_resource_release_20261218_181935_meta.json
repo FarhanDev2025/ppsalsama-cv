@@ -1,0 +1,100 @@
+{
+  "scenario": "cam012_resource_release",
+  "recorded_at_utc": "2026-12-18T11:22:11.265925+00:00",
+  "initial_cutoff_ts": "2026-12-18T11:14:10.306748+00:00",
+  "baseline": {
+    "pid": 2276,
+    "at_utc": "2026-12-18T11:19:35.613447+00:00",
+    "num_threads": 20,
+    "rss_mb": 32.355,
+    "cpu_pct": 0.0
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "start_at_utc": "2026-12-18T11:20:59.024239+00:00",
+      "stopped_at_utc": "2026-12-18T11:21:17.555538+00:00",
+      "active_run_s": 18.406,
+      "stop_upper_ms": 125.0,
+      "seen_running": true,
+      "proc_delta": 248,
+      "ai_delta": 50,
+      "proc_frozen_3s": true,
+      "ai_frozen_3s": true,
+      "observation_cleared": true,
+      "preview_http_at_stop_and_3s": [
+        503,
+        503
+      ],
+      "os_threads_peak": 42,
+      "os_threads_at_stop": 27,
+      "os_threads_after_3s": 26,
+      "os_rss_peak_mb": 238.309,
+      "os_rss_at_stop_mb": 92.582,
+      "os_rss_after_3s_mb": 90.457,
+      "os_cpu_active_mean_pct": 281.44,
+      "os_cpu_idle_after_3s_pct": 18.2,
+      "errors": [],
+      "fallback_seen": false
+    },
+    {
+      "cycle": 2,
+      "start_at_utc": "2026-12-18T11:21:27.060786+00:00",
+      "stopped_at_utc": "2026-12-18T11:21:42.543072+00:00",
+      "active_run_s": 15.36,
+      "stop_upper_ms": 125.0,
+      "seen_running": true,
+      "proc_delta": 203,
+      "ai_delta": 41,
+      "proc_frozen_3s": true,
+      "ai_frozen_3s": true,
+      "observation_cleared": true,
+      "preview_http_at_stop_and_3s": [
+        503,
+        503
+      ],
+      "os_threads_peak": 43,
+      "os_threads_at_stop": 26,
+      "os_threads_after_3s": 26,
+      "os_rss_peak_mb": 233.668,
+      "os_rss_at_stop_mb": 90.566,
+      "os_rss_after_3s_mb": 90.566,
+      "os_cpu_active_mean_pct": 269.0,
+      "os_cpu_idle_after_3s_pct": 17.7,
+      "errors": [],
+      "fallback_seen": false
+    },
+    {
+      "cycle": 3,
+      "start_at_utc": "2026-12-18T11:21:51.261585+00:00",
+      "stopped_at_utc": "2026-12-18T11:22:07.925097+00:00",
+      "active_run_s": 16.547,
+      "stop_upper_ms": 125.0,
+      "seen_running": true,
+      "proc_delta": 221,
+      "ai_delta": 42,
+      "proc_frozen_3s": true,
+      "ai_frozen_3s": true,
+      "observation_cleared": true,
+      "preview_http_at_stop_and_3s": [
+        503,
+        503
+      ],
+      "os_threads_peak": 43,
+      "os_threads_at_stop": 26,
+      "os_threads_after_3s": 26,
+      "os_rss_peak_mb": 238.207,
+      "os_rss_at_stop_mb": 91.523,
+      "os_rss_after_3s_mb": 91.523,
+      "os_cpu_active_mean_pct": 282.75,
+      "os_cpu_idle_after_3s_pct": 20.8,
+      "errors": [],
+      "fallback_seen": false
+    }
+  ],
+  "csv_path": "c:\\Users\\MAHTUM\\Documents\\Codex\\2026-12-08\\files-pasted-by-the-user-master\\outputs\\Pesantren_AI_Computer_Vision\\PROJECT_BRAIN\\benchmarks\\d061\\d061_cam012_resource_release_20261218_181935.csv",
+  "csv_rows": 654,
+  "csv_sha256": "3aba0f8922ad38ec4db03d022404f4819b4015fad59ff1c776455e3c04f88be6",
+  "jsonl_path": "c:\\Users\\MAHTUM\\Documents\\Codex\\2026-12-08\\files-pasted-by-the-user-master\\outputs\\Pesantren_AI_Computer_Vision\\PROJECT_BRAIN\\benchmarks\\d061\\d061_cam012_resource_release_20261218_181935.jsonl",
+  "jsonl_sha256": "a57b8b6ff13154df6601aa83989d4071025674675fea75035dc134c568f9e76a"
+}

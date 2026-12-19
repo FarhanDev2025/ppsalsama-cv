@@ -1,0 +1,50 @@
+{
+  "checkpoint": "D052",
+  "recorded_at_local": "2026-12-09T20:07:56+07:00",
+  "source": "User-executed manual dashboard isolated self-test (POST /api/arcface/isolated-test, UI button 'Uji Mandiri ArcFace (Sintetis)')",
+  "camera_state_during_test": "stopped",
+  "biometric_data_used": false,
+  "identity_matching": false,
+  "integrated_into_camera_pipeline": false,
+  "model": {
+    "name": "w600k_mbf.onnx",
+    "sha256_verified": true,
+    "expected_sha256": "9cc6e4a75f0e2bf0b1aed94578f144d15175f357bdc05e815e5c4a02b319eb4f",
+    "input_contract": "float32 [1, 3, 112, 112] (synthetic non-biometric tensor)",
+    "output_shape": [1, 512],
+    "output_finite": true
+  },
+  "manual_results": {
+    "onnxruntime_cpu": {
+      "actual_backend": "onnxruntime_cpu",
+      "actual_precision": "FP32",
+      "fallback_active": false,
+      "compile_ms": 96.734,
+      "latency_mean_ms": 25.1598,
+      "latency_p95_ms": 35.7638,
+      "rss_after_load_mb": 72.27,
+      "output_shape": [1, 512],
+      "output_finite": true,
+      "sha256_matches_w600k_mbf": true,
+      "status": "PASS"
+    },
+    "openvino_gpu_fp32": {
+      "actual_backend": "openvino_gpu_fp32",
+      "actual_precision": "FP32",
+      "fallback_active": false,
+      "compile_ms": 5213.845,
+      "latency_mean_ms": 6.9169,
+      "latency_p95_ms": 7.5563,
+      "rss_after_load_mb": 296.92,
+      "output_shape": [1, 512],
+      "output_finite": true,
+      "sha256_matches_w600k_mbf": true,
+      "status": "PASS"
+    }
+  },
+  "comparison": {
+    "gpu_speedup_vs_cpu": 3.64,
+    "latency_reduction_pct": 72.51,
+    "notes": "25.1598 / 6.9169 = 3.6374x; (1 - 6.9169 / 25.1598) * 100 = 72.51%. Dual-GPU co-residency (YOLOv8 + ArcFace on GPU) remains FAIL (0xC0000005, D049); Pola B single_runtime_hetero_hybrid remains the recommended candidate (D050/D051)."
+  }
+}

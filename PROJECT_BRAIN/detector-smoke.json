@@ -1,0 +1,36 @@
+{
+  "at_utc": "2026-12-08T06:18:51.531805+00:00",
+  "scope": "Real YOLOv8-face weights on one previously user-supplied screenshot and blank frames; not a webcam/accuracy benchmark",
+  "python": "3.11.9",
+  "onnxruntime": "1.32.0",
+  "model": {
+    "name": "yolov8n-face-lindevs",
+    "sha256": "8d0bfb0c3383c5bd7a78dd24ef79a21e2aa456619b6ab5e53867092d1c7dc414",
+    "provider": "CPUExecutionProvider",
+    "input_size": 640,
+    "threads": 2,
+    "confidence_threshold": 0.4,
+    "nms_iou_threshold": 0.45,
+    "threshold_validation": "NOT CALIBRATED",
+    "model_license": "AGPL-3.0 License (https://ultralytics.com/license)",
+    "startup_smoke_test": "PASS \u2014 blank tensor; not an accuracy test"
+  },
+  "load_and_startup_smoke_ms": 299.6035999999549,
+  "image_source": "Previously supplied Screenshot 2026-12-08 125852.png; processed locally in memory; no crop or photo stored",
+  "image_dimensions": [
+    1920,
+    2234
+  ],
+  "face_count": 1,
+  "detection_confidence": 0.8772559762001038,
+  "blank_face_count": 0,
+  "repeated_inferences": 20,
+  "detect_ms_mean": 146.31654000004346,
+  "detect_ms_p95": 151.59559499984425,
+  "limitations": [
+    "No accuracy, precision, recall, FAR or FRR measurement",
+    "One screenshot, no independent test set",
+    "No live-camera latency or multi-person evidence",
+    "Confidence threshold is not calibrated"
+  ]
+}

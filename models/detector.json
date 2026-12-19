@@ -1,0 +1,19 @@
+{
+  "family": "YOLOv8-face",
+  "file": "yolov8n-face-lindevs.onnx",
+  "source_url": "https://github.com/lindevs/yolov8-face/releases/download/1.0.1/yolov8n-face-lindevs.onnx",
+  "source_release": "1.0.1",
+  "publisher": "Lindevs",
+  "license": "AGPL-3.0 (embedded ONNX metadata); publisher repository MIT",
+  "license_reviewed": true,
+  "license_review_scope": "Local anonymous research use. Model metadata AGPL-3.0 retained separately from repository MIT. No claim of unrestricted redistribution.",
+  "license_url": "https://github.com/ultralytics/ultralytics/blob/v8.3.27/LICENSE",
+  "publisher_license_url": "https://github.com/lindevs/yolov8-face/blob/c6a3deef371922dfc2f6e4f25a91e999e781c71d/LICENSE",
+  "sha256": "8d0bfb0c3383c5bd7a78dd24ef79a21e2aa456619b6ab5e53867092d1c7dc414",
+  "input_size": 640,
+  "output_contract": "1x5xN_xywh_face_probability",
+  "confidence_threshold": 0.4,
+  "nms_iou_threshold": 0.45,
+  "threshold_validation": "NOT CALIBRATED",
+  "review_date": "2026-12-08"
+}

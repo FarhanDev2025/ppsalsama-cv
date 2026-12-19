@@ -1,0 +1,366 @@
+{
+  "experiment": "Stage 2B.1 \u2014 Isolated OpenVINO GPU FP32 vs FP16 Verification & PERF-003 Investigation",
+  "started_at_utc": "2026-12-08T09:49:52.937503+00:00",
+  "finished_at_utc": "2026-12-08T09:51:15.139997+00:00",
+  "isolation_note": "Each (config, round) executed in a clean subprocess importing ONLY its own runtime so process RSS is uncontaminated.",
+  "hardware_and_runtime": {
+    "cpu_name": "Intel(R) Core(TM) i3-N305",
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "physical_cores": 8,
+    "logical_processors": 8,
+    "ram_total_gb": 7.68,
+    "ram_available_gb_at_end": 1.04,
+    "gpu_utilization_telemetry": "Not directly exposed via psutil on Windows"
+  },
+  "locked_variables": {
+    "model_file": "yolov8n-face-lindevs.onnx",
+    "model_sha256": "8d0bfb0c3383c5bd7a78dd24ef79a21e2aa456619b6ab5e53867092d1c7dc414",
+    "input_size": 640,
+    "confidence_threshold": 0.4,
+    "nms_iou_threshold": 0.45,
+    "synthetic_frame_shape": [
+      1080,
+      1920,
+      3
+    ],
+    "synthetic_input_seed": 20261208,
+    "warmup_iterations": 10,
+    "measured_iterations_per_round": 50,
+    "rounds": 3,
+    "round_orders": [
+      [
+        "ort_cpu_2t",
+        "ov_gpu_f16",
+        "ov_gpu_f32"
+      ],
+      [
+        "ov_gpu_f32",
+        "ov_gpu_f16",
+        "ort_cpu_2t"
+      ],
+      [
+        "ov_gpu_f16",
+        "ort_cpu_2t",
+        "ov_gpu_f32"
+      ]
+    ]
+  },
+  "errors": [],
+  "results": {
+    "ort_cpu_2t": {
+      "runtime_meta": {
+        "runtime": "onnxruntime 1.32.0",
+        "requested_device": "CPUExecutionProvider",
+        "actual_device": "CPUExecutionProvider",
+        "requested_precision": "FP32",
+        "actual_precision_property": "FP32 (model native)",
+        "runtime_graph_precisions": {
+          "FP32": "native"
+        }
+      },
+      "samples": 150,
+      "compile_ms_per_round": [
+        335.858,
+        196.962,
+        220.283
+      ],
+      "cold_first_compile_ms": 335.858,
+      "warm_compile_ms_mean": 208.623,
+      "preprocess_ms": {
+        "n": 150,
+        "mean": 6.515,
+        "median": 6.174,
+        "p95": 9.31,
+        "min": 4.015,
+        "max": 35.799,
+        "std": 3.02
+      },
+      "inference_ms": {
+        "n": 150,
+        "mean": 130.415,
+        "median": 123.942,
+        "p95": 160.709,
+        "min": 110.418,
+        "max": 306.363,
+        "std": 27.171
+      },
+      "postprocess_ms": {
+        "n": 150,
+        "mean": 0.332,
+        "median": 0.293,
+        "p95": 0.555,
+        "min": 0.243,
+        "max": 1.36,
+        "std": 0.144
+      },
+      "total_ms": {
+        "n": 150,
+        "mean": 137.263,
+        "median": 130.203,
+        "p95": 170.674,
+        "min": 116.675,
+        "max": 342.522,
+        "std": 29.285
+      },
+      "throughput_fps_total": 7.2853,
+      "throughput_fps_inference": 7.6678,
+      "efficiency_fps_per_100pct_cpu": 3.9729,
+      "process_cpu_percent": {
+        "n": 150,
+        "mean": 183.375,
+        "median": 187.5,
+        "p95": 215.0,
+        "min": 109.0,
+        "max": 262.5,
+        "std": 24.163
+      },
+      "system_cpu_percent": {
+        "n": 150,
+        "mean": 56.065,
+        "median": 55.9,
+        "p95": 80.25,
+        "min": 29.8,
+        "max": 98.6,
+        "std": 14.761
+      },
+      "rss_mb_isolated_process": {
+        "n": 150,
+        "mean": 143.749,
+        "median": 143.082,
+        "p95": 145.889,
+        "min": 141.988,
+        "max": 145.895,
+        "std": 1.52
+      },
+      "sys_ram_avail_gb": {
+        "n": 150,
+        "mean": 0.836,
+        "median": 0.849,
+        "p95": 0.881,
+        "min": 0.771,
+        "max": 0.887,
+        "std": 0.037
+      },
+      "per_round_mean_total_ms": {
+        "round_1": 142.187,
+        "round_2": 129.758,
+        "round_3": 139.843
+      },
+      "detections_count_unique": [
+        0
+      ]
+    },
+    "ov_gpu_f16": {
+      "runtime_meta": {
+        "runtime": "openvino 2026.5.0-23836-f36b4c17f38-releases/2026/5",
+        "requested_device": "GPU",
+        "actual_device": "['GPU.0']",
+        "requested_precision": "f16",
+        "actual_precision_property": "<Type: 'float16'>",
+        "runtime_graph_precisions": {
+          "<OVAny class>": 130
+        }
+      },
+      "samples": 150,
+      "compile_ms_per_round": [
+        3157.904,
+        1902.442,
+        2206.625
+      ],
+      "cold_first_compile_ms": 3157.904,
+      "warm_compile_ms_mean": 2054.534,
+      "preprocess_ms": {
+        "n": 150,
+        "mean": 6.966,
+        "median": 6.757,
+        "p95": 10.158,
+        "min": 3.828,
+        "max": 15.481,
+        "std": 1.91
+      },
+      "inference_ms": {
+        "n": 150,
+        "mean": 19.147,
+        "median": 18.513,
+        "p95": 22.839,
+        "min": 16.586,
+        "max": 30.105,
+        "std": 1.982
+      },
+      "postprocess_ms": {
+        "n": 150,
+        "mean": 0.388,
+        "median": 0.33,
+        "p95": 0.57,
+        "min": 0.23,
+        "max": 4.117,
+        "std": 0.348
+      },
+      "total_ms": {
+        "n": 150,
+        "mean": 26.501,
+        "median": 26.055,
+        "p95": 32.994,
+        "min": 20.713,
+        "max": 46.705,
+        "std": 3.435
+      },
+      "throughput_fps_total": 37.7344,
+      "throughput_fps_inference": 52.2275,
+      "efficiency_fps_per_100pct_cpu": 36.8832,
+      "process_cpu_percent": {
+        "n": 150,
+        "mean": 102.308,
+        "median": 100.8,
+        "p95": 208.3,
+        "min": 0.0,
+        "max": 252.0,
+        "std": 58.746
+      },
+      "system_cpu_percent": {
+        "n": 150,
+        "mean": 50.258,
+        "median": 50.0,
+        "p95": 100.0,
+        "min": 8.3,
+        "max": 100.0,
+        "std": 27.71
+      },
+      "rss_mb_isolated_process": {
+        "n": 150,
+        "mean": 255.986,
+        "median": 255.737,
+        "p95": 258.141,
+        "min": 252.887,
+        "max": 258.145,
+        "std": 1.652
+      },
+      "sys_ram_avail_gb": {
+        "n": 150,
+        "mean": 0.762,
+        "median": 0.748,
+        "p95": 0.798,
+        "min": 0.737,
+        "max": 0.803,
+        "std": 0.022
+      },
+      "per_round_mean_total_ms": {
+        "round_1": 25.898,
+        "round_2": 26.984,
+        "round_3": 26.62
+      },
+      "detections_count_unique": [
+        0
+      ]
+    },
+    "ov_gpu_f32": {
+      "runtime_meta": {
+        "runtime": "openvino 2026.5.0-23836-f36b4c17f38-releases/2026/5",
+        "requested_device": "GPU",
+        "actual_device": "['GPU.0']",
+        "requested_precision": "f32",
+        "actual_precision_property": "<Type: 'float32'>",
+        "runtime_graph_precisions": {
+          "<OVAny class>": 129
+        }
+      },
+      "samples": 150,
+      "compile_ms_per_round": [
+        16923.683,
+        2406.792,
+        2116.677
+      ],
+      "cold_first_compile_ms": 16923.683,
+      "warm_compile_ms_mean": 2261.735,
+      "preprocess_ms": {
+        "n": 150,
+        "mean": 6.67,
+        "median": 6.472,
+        "p95": 9.167,
+        "min": 4.147,
+        "max": 13.053,
+        "std": 1.481
+      },
+      "inference_ms": {
+        "n": 150,
+        "mean": 30.143,
+        "median": 29.911,
+        "p95": 33.326,
+        "min": 27.732,
+        "max": 37.175,
+        "std": 1.674
+      },
+      "postprocess_ms": {
+        "n": 150,
+        "mean": 0.391,
+        "median": 0.32,
+        "p95": 0.87,
+        "min": 0.233,
+        "max": 1.526,
+        "std": 0.239
+      },
+      "total_ms": {
+        "n": 150,
+        "mean": 37.205,
+        "median": 36.54,
+        "p95": 41.71,
+        "min": 33.275,
+        "max": 49.573,
+        "std": 2.44
+      },
+      "throughput_fps_total": 26.8781,
+      "throughput_fps_inference": 33.1752,
+      "efficiency_fps_per_100pct_cpu": 26.6178,
+      "process_cpu_percent": {
+        "n": 150,
+        "mean": 100.978,
+        "median": 100.8,
+        "p95": 151.2,
+        "min": 0.0,
+        "max": 302.4,
+        "std": 45.008
+      },
+      "system_cpu_percent": {
+        "n": 150,
+        "mean": 48.153,
+        "median": 44.1,
+        "p95": 89.78,
+        "min": 10.5,
+        "max": 100.0,
+        "std": 22.21
+      },
+      "rss_mb_isolated_process": {
+        "n": 150,
+        "mean": 297.48,
+        "median": 290.207,
+        "p95": 314.037,
+        "min": 287.223,
+        "max": 314.043,
+        "std": 11.541
+      },
+      "sys_ram_avail_gb": {
+        "n": 150,
+        "mean": 0.748,
+        "median": 0.75,
+        "p95": 0.798,
+        "min": 0.706,
+        "max": 0.802,
+        "std": 0.024
+      },
+      "per_round_mean_total_ms": {
+        "round_1": 36.995,
+        "round_2": 35.858,
+        "round_3": 38.763
+      },
+      "detections_count_unique": [
+        0
+      ]
+    }
+  },
+  "artifacts": {
+    "raw_csv": "PROJECT_BRAIN\\benchmarks\\stage2b1\\stage2b1_raw.csv",
+    "summary_json": "PROJECT_BRAIN\\benchmarks\\stage2b1\\stage2b1_summary.json",
+    "numeric_investigation_json": "PROJECT_BRAIN\\benchmarks\\stage2b1\\stage2b1_numeric_investigation.json"
+  }
+}

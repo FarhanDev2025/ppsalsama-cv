@@ -1,0 +1,394 @@
+{
+  "experiment": "DET-001 Layer 2A \u2014 WIDER FACE val Stratified Positive Face Detection Evaluation",
+  "started_at_utc": "2026-12-08T11:51:35.612793+00:00",
+  "finished_at_utc": "2026-12-08T11:52:07.622310+00:00",
+  "dataset": {
+    "name": "WIDER FACE official validation split (val)",
+    "source": "https://huggingface.co/datasets/CUHK-CSE/wider_face (official CUHK-CSE mirror linked from shuoyang1213.me/WIDERFACE)",
+    "license": "CC BY-NC-ND 4.0 (research-only; stored locally outside Git)",
+    "total_val_images": 3226,
+    "selected_images": 150,
+    "total_valid_gt_faces": 604,
+    "total_invalid_gt_faces": 3,
+    "seed": 20261208,
+    "invalid_policy": "WIDER FACE invalid==1 faces are excluded from valid GT and treated as ignore regions (unmatched detections overlapping invalid==1 at IoU>=threshold are logged in ignored_on_invalid rather than penalized as FP)."
+  },
+  "backends": {
+    "cpu_reference": {
+      "name": "yolov8n-face-lindevs",
+      "sha256": "8d0bfb0c3383c5bd7a78dd24ef79a21e2aa456619b6ab5e53867092d1c7dc414",
+      "provider": "CPUExecutionProvider",
+      "input_size": 640,
+      "threads": 2,
+      "confidence_threshold": 0.4,
+      "nms_iou_threshold": 0.45,
+      "threshold_validation": "NOT CALIBRATED",
+      "model_license": "AGPL-3.0 License (https://ultralytics.com/license)",
+      "startup_smoke_test": "PASS \u2014 blank tensor; not an accuracy test",
+      "requested_backend": "onnxruntime_cpu",
+      "actual_backend": "onnxruntime_cpu",
+      "execution_device": "CPU",
+      "actual_precision": "FP32",
+      "fallback_active": false,
+      "fallback_reason": null,
+      "compile_ms": 122.76
+    },
+    "gpu_optional": {
+      "name": "yolov8n-face-lindevs",
+      "sha256": "8d0bfb0c3383c5bd7a78dd24ef79a21e2aa456619b6ab5e53867092d1c7dc414",
+      "provider": "OpenVINO_GPU_FP32",
+      "input_size": 640,
+      "threads": null,
+      "confidence_threshold": 0.4,
+      "nms_iou_threshold": 0.45,
+      "threshold_validation": "NOT CALIBRATED",
+      "model_license": "AGPL-3.0 (embedded ONNX metadata); publisher repository MIT",
+      "startup_smoke_test": "PASS \u2014 blank tensor; not an accuracy test",
+      "requested_backend": "openvino_gpu_fp32",
+      "actual_backend": "openvino_gpu_fp32",
+      "execution_device": "['GPU.0']",
+      "actual_precision": "FP32",
+      "fallback_active": false,
+      "fallback_reason": null,
+      "compile_ms": 2128.472
+    }
+  },
+  "eval_iou_0_50": {
+    "cpu": {
+      "aggregate": {
+        "tp": 459,
+        "fp": 17,
+        "fn": 145,
+        "precision": 0.9643,
+        "recall": 0.7599,
+        "f1_score": 0.85,
+        "mean_iou": 0.816,
+        "median_iou": 0.841,
+        "ignored_on_invalid": 0
+      },
+      "by_scenario": {
+        "S2_single_frontal_clean": {
+          "tp": 30,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "mean_iou": 0.8635,
+          "median_iou": 0.8753,
+          "ignored_on_invalid": 0
+        },
+        "S3_illumination_extreme": {
+          "tp": 79,
+          "fp": 5,
+          "fn": 19,
+          "precision": 0.9405,
+          "recall": 0.8061,
+          "f1_score": 0.8681,
+          "mean_iou": 0.8317,
+          "median_iou": 0.8637,
+          "ignored_on_invalid": 0
+        },
+        "S4_small_faces": {
+          "tp": 69,
+          "fp": 2,
+          "fn": 16,
+          "precision": 0.9718,
+          "recall": 0.8118,
+          "f1_score": 0.8846,
+          "mean_iou": 0.824,
+          "median_iou": 0.8516,
+          "ignored_on_invalid": 0
+        },
+        "S5_occlusion_and_pose": {
+          "tp": 81,
+          "fp": 3,
+          "fn": 32,
+          "precision": 0.9643,
+          "recall": 0.7168,
+          "f1_score": 0.8223,
+          "mean_iou": 0.795,
+          "median_iou": 0.8147,
+          "ignored_on_invalid": 0
+        },
+        "S6_multi_face": {
+          "tp": 200,
+          "fp": 7,
+          "fn": 78,
+          "precision": 0.9662,
+          "recall": 0.7194,
+          "f1_score": 0.8247,
+          "mean_iou": 0.8084,
+          "median_iou": 0.8327,
+          "ignored_on_invalid": 0
+        }
+      }
+    },
+    "gpu": {
+      "aggregate": {
+        "tp": 459,
+        "fp": 17,
+        "fn": 145,
+        "precision": 0.9643,
+        "recall": 0.7599,
+        "f1_score": 0.85,
+        "mean_iou": 0.816,
+        "median_iou": 0.841,
+        "ignored_on_invalid": 0
+      },
+      "by_scenario": {
+        "S2_single_frontal_clean": {
+          "tp": 30,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "mean_iou": 0.8635,
+          "median_iou": 0.8753,
+          "ignored_on_invalid": 0
+        },
+        "S3_illumination_extreme": {
+          "tp": 79,
+          "fp": 5,
+          "fn": 19,
+          "precision": 0.9405,
+          "recall": 0.8061,
+          "f1_score": 0.8681,
+          "mean_iou": 0.8317,
+          "median_iou": 0.8637,
+          "ignored_on_invalid": 0
+        },
+        "S4_small_faces": {
+          "tp": 69,
+          "fp": 2,
+          "fn": 16,
+          "precision": 0.9718,
+          "recall": 0.8118,
+          "f1_score": 0.8846,
+          "mean_iou": 0.824,
+          "median_iou": 0.8516,
+          "ignored_on_invalid": 0
+        },
+        "S5_occlusion_and_pose": {
+          "tp": 81,
+          "fp": 3,
+          "fn": 32,
+          "precision": 0.9643,
+          "recall": 0.7168,
+          "f1_score": 0.8223,
+          "mean_iou": 0.795,
+          "median_iou": 0.8147,
+          "ignored_on_invalid": 0
+        },
+        "S6_multi_face": {
+          "tp": 200,
+          "fp": 7,
+          "fn": 78,
+          "precision": 0.9662,
+          "recall": 0.7194,
+          "f1_score": 0.8247,
+          "mean_iou": 0.8084,
+          "median_iou": 0.8327,
+          "ignored_on_invalid": 0
+        }
+      }
+    }
+  },
+  "eval_iou_0_75": {
+    "cpu": {
+      "aggregate": {
+        "tp": 352,
+        "fp": 124,
+        "fn": 252,
+        "precision": 0.7395,
+        "recall": 0.5828,
+        "f1_score": 0.6519,
+        "mean_iou": 0.86,
+        "median_iou": 0.8656,
+        "ignored_on_invalid": 0
+      },
+      "by_scenario": {
+        "S2_single_frontal_clean": {
+          "tp": 27,
+          "fp": 3,
+          "fn": 3,
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1_score": 0.9,
+          "mean_iou": 0.8805,
+          "median_iou": 0.8981,
+          "ignored_on_invalid": 0
+        },
+        "S3_illumination_extreme": {
+          "tp": 64,
+          "fp": 20,
+          "fn": 34,
+          "precision": 0.7619,
+          "recall": 0.6531,
+          "f1_score": 0.7033,
+          "mean_iou": 0.8696,
+          "median_iou": 0.8784,
+          "ignored_on_invalid": 0
+        },
+        "S4_small_faces": {
+          "tp": 57,
+          "fp": 14,
+          "fn": 28,
+          "precision": 0.8028,
+          "recall": 0.6706,
+          "f1_score": 0.7308,
+          "mean_iou": 0.8565,
+          "median_iou": 0.8629,
+          "ignored_on_invalid": 0
+        },
+        "S5_occlusion_and_pose": {
+          "tp": 56,
+          "fp": 28,
+          "fn": 57,
+          "precision": 0.6667,
+          "recall": 0.4956,
+          "f1_score": 0.5685,
+          "mean_iou": 0.8506,
+          "median_iou": 0.8624,
+          "ignored_on_invalid": 0
+        },
+        "S6_multi_face": {
+          "tp": 148,
+          "fp": 59,
+          "fn": 130,
+          "precision": 0.715,
+          "recall": 0.5324,
+          "f1_score": 0.6103,
+          "mean_iou": 0.8569,
+          "median_iou": 0.8616,
+          "ignored_on_invalid": 0
+        }
+      }
+    },
+    "gpu": {
+      "aggregate": {
+        "tp": 352,
+        "fp": 124,
+        "fn": 252,
+        "precision": 0.7395,
+        "recall": 0.5828,
+        "f1_score": 0.6519,
+        "mean_iou": 0.86,
+        "median_iou": 0.8656,
+        "ignored_on_invalid": 0
+      },
+      "by_scenario": {
+        "S2_single_frontal_clean": {
+          "tp": 27,
+          "fp": 3,
+          "fn": 3,
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1_score": 0.9,
+          "mean_iou": 0.8805,
+          "median_iou": 0.8981,
+          "ignored_on_invalid": 0
+        },
+        "S3_illumination_extreme": {
+          "tp": 64,
+          "fp": 20,
+          "fn": 34,
+          "precision": 0.7619,
+          "recall": 0.6531,
+          "f1_score": 0.7033,
+          "mean_iou": 0.8696,
+          "median_iou": 0.8784,
+          "ignored_on_invalid": 0
+        },
+        "S4_small_faces": {
+          "tp": 57,
+          "fp": 14,
+          "fn": 28,
+          "precision": 0.8028,
+          "recall": 0.6706,
+          "f1_score": 0.7308,
+          "mean_iou": 0.8565,
+          "median_iou": 0.8629,
+          "ignored_on_invalid": 0
+        },
+        "S5_occlusion_and_pose": {
+          "tp": 56,
+          "fp": 28,
+          "fn": 57,
+          "precision": 0.6667,
+          "recall": 0.4956,
+          "f1_score": 0.5685,
+          "mean_iou": 0.8506,
+          "median_iou": 0.8624,
+          "ignored_on_invalid": 0
+        },
+        "S6_multi_face": {
+          "tp": 148,
+          "fp": 59,
+          "fn": 130,
+          "precision": 0.715,
+          "recall": 0.5324,
+          "f1_score": 0.6103,
+          "mean_iou": 0.8569,
+          "median_iou": 0.8616,
+          "ignored_on_invalid": 0
+        }
+      }
+    }
+  },
+  "cpu_vs_gpu_consistency": {
+    "exact_face_count_match_pct": 100.0,
+    "exact_face_count_matches": 150,
+    "total_images": 150,
+    "matched_box_pairs": 476,
+    "box_to_box_mean_iou": 0.999999,
+    "box_to_box_min_iou": 0.999987,
+    "max_abs_conf_diff": 2e-06,
+    "mean_abs_conf_diff": 0.0,
+    "delta_precision_50": 0.0,
+    "delta_recall_50": 0.0,
+    "delta_f1_50": 0.0,
+    "by_scenario": {
+      "S2_single_frontal_clean": {
+        "exact_count_match_pct": 100.0,
+        "box_to_box_mean_iou": 1.0,
+        "max_abs_conf_diff": 1e-06
+      },
+      "S3_illumination_extreme": {
+        "exact_count_match_pct": 100.0,
+        "box_to_box_mean_iou": 0.999999,
+        "max_abs_conf_diff": 2e-06
+      },
+      "S4_small_faces": {
+        "exact_count_match_pct": 100.0,
+        "box_to_box_mean_iou": 0.999999,
+        "max_abs_conf_diff": 1e-06
+      },
+      "S5_occlusion_and_pose": {
+        "exact_count_match_pct": 100.0,
+        "box_to_box_mean_iou": 0.999999,
+        "max_abs_conf_diff": 1e-06
+      },
+      "S6_multi_face": {
+        "exact_count_match_pct": 100.0,
+        "box_to_box_mean_iou": 0.999999,
+        "max_abs_conf_diff": 1e-06
+      }
+    }
+  },
+  "gates": {
+    "cpu_gpu_exact_count_ge_99pct": true,
+    "cpu_gpu_delta_prf_le_0_005": true,
+    "cpu_gpu_box_iou_ge_0_99": true,
+    "cpu_gpu_max_conf_diff_le_1e3": true,
+    "s2_clean_precision_ge_0_90": true,
+    "s2_clean_recall_ge_0_90": true,
+    "s2_clean_mean_iou_ge_0_75": true
+  },
+  "artifacts": {
+    "manifest": "PROJECT_BRAIN\\benchmarks\\det001_layer2a\\sample_manifest.json",
+    "raw_csv": "PROJECT_BRAIN\\benchmarks\\det001_layer2a\\det001_layer2a_raw.csv",
+    "summary_json": "PROJECT_BRAIN\\benchmarks\\det001_layer2a\\det001_layer2a_summary.json"
+  }
+}

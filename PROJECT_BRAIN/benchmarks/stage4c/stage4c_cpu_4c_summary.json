@@ -1,0 +1,380 @@
+{
+  "csv": {
+    "file": "stage4c_cpu_4c_20261209_052047.csv",
+    "sha256": "29b1127553706e00ca0533657d7449fe63ff0fb5693a8455d1d24899409efc05",
+    "columns": 26,
+    "total_rows": 3002,
+    "total_duration_s": 188.198,
+    "lab_active_duration_s": 188.198,
+    "non_finite": 0,
+    "max_sum_err": 0.0,
+    "modes": {
+      "lab_active": 3002
+    },
+    "fallbacks": {
+      "False": 3002
+    },
+    "face_counts": {
+      "0": 585,
+      "1": 2417
+    },
+    "preview_fps": 15.946,
+    "gaps_gt_300_count": 0,
+    "gaps_gt_300_ms": [],
+    "delta_ai_counter": 605,
+    "ai_fps": 3.2147,
+    "det_all_mean_ms": 296.21,
+    "det_all_p95_ms": 334.665,
+    "trk_all_mean_ms": 1.9759,
+    "trk_all_p95_ms": 4.5891,
+    "active_face_samples": 485,
+    "det_active_mean_ms": 295.522,
+    "det_active_p95_ms": 335.655,
+    "trk_active_mean_ms": 2.4049,
+    "trk_active_p95_ms": 4.9076,
+    "trk_active_max_ms": 35.7587,
+    "cpu_mean_pct": 291.97,
+    "ram_mean_mb": 261.75,
+    "monitoring_rows": 0,
+    "monitoring_zero_ai_and_tracking": null
+  },
+  "observations": {
+    "file": "stage4c_cpu_4c_20261209_052047_obs.jsonl",
+    "sha256": "2f584213c50a6978cbd9832adf2e8a6e5e53aaa391b8bbff3f1a6731eba6d876",
+    "total_obs_rows": 697,
+    "unique_sessions_count": 1,
+    "sessions_short": [
+      "ac6e2339"
+    ],
+    "tracks_per_session": {
+      "ac6e2339": [
+        "1",
+        "2",
+        "4",
+        "5",
+        "6",
+        "7",
+        "11"
+      ]
+    },
+    "max_track_count": 1,
+    "duplicate_obs_when_single_face": 0,
+    "mode_transitions": [
+      {
+        "t_rel_s": 0.0,
+        "mode": "lab_active",
+        "state": "running"
+      }
+    ],
+    "errors_count": 0,
+    "final_state": "stopped",
+    "track_timeline": [
+      {
+        "t_rel_s": 0.0,
+        "mode": "lab_active",
+        "session": null,
+        "face_count": null,
+        "track_ids": []
+      },
+      {
+        "t_rel_s": 0.297,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 0,
+        "track_ids": []
+      },
+      {
+        "t_rel_s": 1.391,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": [
+          "1"
+        ]
+      },
+      {
+        "t_rel_s": 21.891,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": []
+      },
+      {
+        "t_rel_s": 22.422,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": [
+          "2"
+        ]
+      },
+      {
+        "t_rel_s": 23.829,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": [
+          "1"
+        ]
+      },
+      {
+        "t_rel_s": 24.094,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": []
+      },
+      {
+        "t_rel_s": 24.907,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": [
+          "4"
+        ]
+      },
+      {
+        "t_rel_s": 26.797,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": [
+          "2"
+        ]
+      },
+      {
+        "t_rel_s": 27.094,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": [
+          "1"
+        ]
+      },
+      {
+        "t_rel_s": 30.266,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": [
+          "4"
+        ]
+      },
+      {
+        "t_rel_s": 31.657,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": [
+          "1"
+        ]
+      },
+      {
+        "t_rel_s": 33.016,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": [
+          "4"
+        ]
+      },
+      {
+        "t_rel_s": 36.766,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": [
+          "1"
+        ]
+      },
+      {
+        "t_rel_s": 37.813,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": [
+          "4"
+        ]
+      },
+      {
+        "t_rel_s": 38.625,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": [
+          "1"
+        ]
+      },
+      {
+        "t_rel_s": 39.688,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": [
+          "4"
+        ]
+      },
+      {
+        "t_rel_s": 40.469,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": [
+          "1"
+        ]
+      },
+      {
+        "t_rel_s": 41.563,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": [
+          "4"
+        ]
+      },
+      {
+        "t_rel_s": 42.079,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": [
+          "1"
+        ]
+      },
+      {
+        "t_rel_s": 43.688,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": [
+          "4"
+        ]
+      },
+      {
+        "t_rel_s": 47.766,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": [
+          "1"
+        ]
+      },
+      {
+        "t_rel_s": 48.329,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": []
+      },
+      {
+        "t_rel_s": 49.125,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": [
+          "5"
+        ]
+      },
+      {
+        "t_rel_s": 51.813,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": [
+          "1"
+        ]
+      },
+      {
+        "t_rel_s": 53.954,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": [
+          "5"
+        ]
+      },
+      {
+        "t_rel_s": 55.282,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": [
+          "1"
+        ]
+      },
+      {
+        "t_rel_s": 55.813,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": []
+      },
+      {
+        "t_rel_s": 56.36,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": [
+          "6"
+        ]
+      },
+      {
+        "t_rel_s": 57.454,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": [
+          "1"
+        ]
+      },
+      {
+        "t_rel_s": 59.079,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": [
+          "6"
+        ]
+      },
+      {
+        "t_rel_s": 71.219,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 0,
+        "track_ids": []
+      },
+      {
+        "t_rel_s": 78.532,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": [
+          "7"
+        ]
+      },
+      {
+        "t_rel_s": 87.25,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": []
+      },
+      {
+        "t_rel_s": 118.079,
+        "mode": "lab_active",
+        "session": "ac6e2339",
+        "face_count": 1,
+        "track_ids": [
+          "11"
+        ]
+      },
+      {
+        "t_rel_s": 188.797,
+        "mode": "lab_active",
+        "session": null,
+        "face_count": null,
+        "track_ids": []
+      }
+    ]
+  }
+}

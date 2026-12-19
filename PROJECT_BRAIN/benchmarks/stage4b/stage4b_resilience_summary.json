@@ -1,0 +1,126 @@
+{
+  "results": {
+    "R1_start_stop_10_cycles": {
+      "cycles": 10,
+      "unique_sessions": 10,
+      "all_stopped_cleanly": true,
+      "orphan_threads": 0,
+      "all_captures_released": true,
+      "rss_start_mb": 62.99,
+      "rss_end_mb": 159.75,
+      "rss_delta_mb": 96.76,
+      "pass": true
+    },
+    "R2_mode_switch_10_cycles": {
+      "cycles": 10,
+      "unique_lab_active_sessions": 10,
+      "monitoring_violations": 0,
+      "stale_session_leaks": 0,
+      "all_captures_released": true,
+      "pass": true
+    },
+    "R3_backend_switch_cycles": {
+      "has_openvino_in_env": true,
+      "round_trip_cycles": 3,
+      "total_switches": 6,
+      "gpu_switches_ok": true,
+      "cpu_switches_ok": true,
+      "running_switch_rejected_409": true,
+      "rss_start_mb": 177.98,
+      "rss_end_mb": 304.27,
+      "switches": [
+        {
+          "cycle": 1,
+          "requested": "openvino_gpu_fp32",
+          "http": 200,
+          "actual": "openvino_gpu_fp32",
+          "device": "['GPU.0']",
+          "precision": "FP32",
+          "fallback": false,
+          "rss_mb": 354.89
+        },
+        {
+          "cycle": 1,
+          "requested": "onnxruntime_cpu",
+          "http": 200,
+          "actual": "onnxruntime_cpu",
+          "device": "CPU",
+          "precision": "FP32",
+          "fallback": false,
+          "rss_mb": 332.75
+        },
+        {
+          "cycle": 2,
+          "requested": "openvino_gpu_fp32",
+          "http": 200,
+          "actual": "openvino_gpu_fp32",
+          "device": "['GPU.0']",
+          "precision": "FP32",
+          "fallback": false,
+          "rss_mb": 365.95
+        },
+        {
+          "cycle": 2,
+          "requested": "onnxruntime_cpu",
+          "http": 200,
+          "actual": "onnxruntime_cpu",
+          "device": "CPU",
+          "precision": "FP32",
+          "fallback": false,
+          "rss_mb": 338.62
+        },
+        {
+          "cycle": 3,
+          "requested": "openvino_gpu_fp32",
+          "http": 200,
+          "actual": "openvino_gpu_fp32",
+          "device": "['GPU.0']",
+          "precision": "FP32",
+          "fallback": false,
+          "rss_mb": 366.1
+        },
+        {
+          "cycle": 3,
+          "requested": "onnxruntime_cpu",
+          "http": 200,
+          "actual": "onnxruntime_cpu",
+          "device": "CPU",
+          "precision": "FP32",
+          "fallback": false,
+          "rss_mb": 340.27
+        }
+      ],
+      "pass": true
+    },
+    "R4_camera_fault_injection": {
+      "open_fail_handled": true,
+      "open_fail_recovered": true,
+      "mid_stream_drop_handled": true,
+      "mid_stream_drop_recovered": true,
+      "stop_pending_409_and_recovered": true,
+      "pass": true
+    },
+    "R5_detector_and_tracker_faults": {
+      "gpu_runtime_error_fallback_to_cpu": true,
+      "tracker_runtime_error_releases_and_resets": true,
+      "pass": true
+    },
+    "R6_lifespan_shutdown": {
+      "state_after_shutdown": "stopped",
+      "detector_closed_and_cleared": true,
+      "tracker_cleared": true,
+      "capture_released": true,
+      "threads_stopped": true,
+      "pass": true
+    }
+  },
+  "gates": {
+    "R1_start_stop_10_cycles": true,
+    "R2_mode_switch_10_cycles": true,
+    "R3_backend_switch_cycles": true,
+    "R4_camera_fault_injection": true,
+    "R5_detector_and_tracker_faults": true,
+    "R6_lifespan_shutdown": true
+  },
+  "all_gates_pass": true
+}

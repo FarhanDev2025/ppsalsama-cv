@@ -1,0 +1,10 @@
+section,config,round,status,device,precision,compile_ms,warmup_ms,lm_mean_ms,lm_p95_ms,yolo_mean_ms,yolo_p95_ms,comb_mean_ms,comb_p95_ms,cpu_mean_pct,rss_before_mb,rss_after_load_mb,rss_peak_mb,rss_after_close_mb,sys_avail_after_mb,note
+5C.1_standalone,ov_cpu_2t_fp32,1,PASS,['CPU'],FP32,457.3,15.905,0.9325,1.3148,,,,,0.0,39.24,86.48,86.91,74.92,921.0,
+5C.1_standalone,ov_cpu_2t_fp32,2,PASS,['CPU'],FP32,141.628,13.679,0.8446,1.6098,,,,,0.0,39.12,81.43,82.68,70.73,951.7,
+5C.1_standalone,ov_cpu_2t_fp32,3,PASS,['CPU'],FP32,115.151,10.859,1.1085,1.7605,,,,,0.0,39.34,81.42,82.66,70.81,947.7,
+5C.1_standalone,ov_gpu_fp32,1,PASS,['GPU.0'],FP32,7581.774,18.513,1.4926,2.039,,,,,0.0,39.32,180.46,182.31,140.84,804.9,
+5C.1_standalone,ov_gpu_fp32,2,PASS,['GPU.0'],FP32,392.885,16.774,1.0315,1.6124,,,,,0.0,39.33,118.16,120.21,100.93,838.1,
+5C.1_standalone,ov_gpu_fp32,3,PASS,['GPU.0'],FP32,238.025,16.548,1.6248,3.1586,,,,,0.0,39.2,118.26,120.39,102.09,834.1,
+5C.3_coresidency_pattern_b,yolo_gpu_fp32+lm_cpu_2t_fp32,1,PASS,['GPU.0']+['CPU'],FP32+FP32,2640.864,340.605,2.8761,5.1356,30.9918,34.1584,33.8735,38.3403,60.46,39.31,306.95,315.95,225.49,837.6,
+5C.3_coresidency_pattern_b,yolo_gpu_fp32+lm_cpu_2t_fp32,2,PASS,['GPU.0']+['CPU'],FP32+FP32,687.744,353.145,3.471,4.218,32.1344,33.7068,35.6139,39.0579,70.1,39.18,231.83,243.04,185.71,876.1,
+5C.3_coresidency_pattern_b,yolo_gpu_fp32+lm_cpu_2t_fp32,3,PASS,['GPU.0']+['CPU'],FP32+FP32,609.38,360.139,3.7261,5.5054,32.4332,35.6076,36.1667,41.098,65.64,39.33,231.62,243.02,185.54,872.3,

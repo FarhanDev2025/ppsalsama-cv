@@ -1,0 +1,493 @@
+{
+  "experiment": "Stage 2B \u2014 Isolated Offline OpenVINO vs ONNX Runtime Benchmark",
+  "started_at_utc": "2026-12-08T09:42:26.775859+00:00",
+  "finished_at_utc": "2026-12-08T09:44:03.052784+00:00",
+  "hardware_and_runtime": {
+    "cpu_name": "Intel(R) Core(TM) i3-N305",
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "physical_cores": 8,
+    "logical_processors": 8,
+    "ram_total_gb": 7.68,
+    "ram_available_gb_at_end": 0.77,
+    "onnxruntime_version": "1.32.0",
+    "openvino_version": "2026.5.0-23836-f36b4c17f38-releases/2026/5",
+    "openvino_available_devices": [
+      "CPU",
+      "GPU"
+    ]
+  },
+  "gpu_probe_status": {
+    "attempted": true,
+    "included": true,
+    "note": "Probe succeeded (compile=16840.4 ms, precision=<Type: 'float16'>)"
+  },
+  "locked_variables": {
+    "model_file": "yolov8n-face-lindevs.onnx",
+    "model_sha256": "8d0bfb0c3383c5bd7a78dd24ef79a21e2aa456619b6ab5e53867092d1c7dc414",
+    "input_size": 640,
+    "confidence_threshold": 0.4,
+    "nms_iou_threshold": 0.45,
+    "synthetic_frame_shape": [
+      1080,
+      1920,
+      3
+    ],
+    "synthetic_input_seed": 20261208,
+    "input_note": "Deterministic synthetic non-biometric uint8 frame (same as Stage 2A); not a face accuracy test.",
+    "warmup_iterations": 10,
+    "measured_iterations_per_round": 50,
+    "rounds": 3,
+    "round_orders": [
+      [
+        "ort_cpu_2t",
+        "ov_cpu_2t",
+        "ov_cpu_4t",
+        "ov_gpu"
+      ],
+      [
+        "ov_gpu",
+        "ov_cpu_4t",
+        "ov_cpu_2t",
+        "ort_cpu_2t"
+      ],
+      [
+        "ov_cpu_2t",
+        "ov_cpu_4t",
+        "ov_gpu",
+        "ort_cpu_2t"
+      ]
+    ]
+  },
+  "errors": [],
+  "results": {
+    "ort_cpu_2t": {
+      "runtime_meta": {
+        "runtime": "onnxruntime 1.32.0",
+        "device": "CPUExecutionProvider",
+        "threads": "intra=2, inter=1",
+        "precision": "FP32 (model native)"
+      },
+      "samples": 150,
+      "compile_ms": {
+        "n": 3,
+        "mean": 77.748,
+        "median": 86.659,
+        "p95": 89.432,
+        "min": 56.845,
+        "max": 89.74,
+        "std": 18.168
+      },
+      "preprocess_ms": {
+        "n": 150,
+        "mean": 6.94,
+        "median": 6.865,
+        "p95": 9.516,
+        "min": 4.478,
+        "max": 12.885,
+        "std": 1.589
+      },
+      "inference_ms": {
+        "n": 150,
+        "mean": 133.426,
+        "median": 130.344,
+        "p95": 172.946,
+        "min": 108.057,
+        "max": 264.008,
+        "std": 24.886
+      },
+      "postprocess_ms": {
+        "n": 150,
+        "mean": 0.417,
+        "median": 0.372,
+        "p95": 0.64,
+        "min": 0.297,
+        "max": 1.573,
+        "std": 0.16
+      },
+      "total_ms": {
+        "n": 150,
+        "mean": 140.784,
+        "median": 136.614,
+        "p95": 182.513,
+        "min": 115.646,
+        "max": 276.274,
+        "std": 25.687
+      },
+      "throughput_fps_total": 7.1031,
+      "throughput_fps_inference": 7.4948,
+      "efficiency_fps_per_100pct_cpu": 3.736,
+      "process_cpu_percent": {
+        "n": 150,
+        "mean": 190.127,
+        "median": 190.8,
+        "p95": 225.0,
+        "min": 122.3,
+        "max": 232.7,
+        "std": 21.889
+      },
+      "system_cpu_percent": {
+        "n": 150,
+        "mean": 58.787,
+        "median": 58.75,
+        "p95": 89.285,
+        "min": 26.6,
+        "max": 100.0,
+        "std": 15.865
+      },
+      "rss_mb": {
+        "n": 150,
+        "mean": 369.836,
+        "median": 363.355,
+        "p95": 414.113,
+        "min": 326.031,
+        "max": 414.121,
+        "std": 25.93
+      },
+      "sys_ram_avail_gb": {
+        "n": 150,
+        "mean": 0.779,
+        "median": 0.775,
+        "p95": 0.819,
+        "min": 0.695,
+        "max": 0.83,
+        "std": 0.025
+      },
+      "per_round_mean_total_ms": {
+        "round_1": 146.333,
+        "round_2": 139.334,
+        "round_3": 136.684
+      },
+      "numerical_consistency_vs_ort2t": {
+        "max_abs_diff": 0.0,
+        "allclose_1e4": true,
+        "allclose_1e3": true,
+        "detections_count_unique": [
+          0
+        ],
+        "reference_detections_count": 0
+      }
+    },
+    "ov_cpu_2t": {
+      "runtime_meta": {
+        "runtime": "openvino 2026.5.0-23836-f36b4c17f38-releases/2026/5",
+        "device": "['CPU']",
+        "threads": "INFERENCE_NUM_THREADS=2, NUM_STREAMS=1",
+        "precision": "<Type: 'float32'>"
+      },
+      "samples": 150,
+      "compile_ms": {
+        "n": 3,
+        "mean": 491.416,
+        "median": 561.003,
+        "p95": 589.438,
+        "min": 320.648,
+        "max": 592.597,
+        "std": 148.731
+      },
+      "preprocess_ms": {
+        "n": 150,
+        "mean": 6.178,
+        "median": 5.774,
+        "p95": 8.322,
+        "min": 4.223,
+        "max": 16.788,
+        "std": 1.544
+      },
+      "inference_ms": {
+        "n": 150,
+        "mean": 155.608,
+        "median": 151.526,
+        "p95": 191.71,
+        "min": 119.451,
+        "max": 294.107,
+        "std": 27.345
+      },
+      "postprocess_ms": {
+        "n": 150,
+        "mean": 0.392,
+        "median": 0.332,
+        "p95": 0.764,
+        "min": 0.252,
+        "max": 2.81,
+        "std": 0.264
+      },
+      "total_ms": {
+        "n": 150,
+        "mean": 162.177,
+        "median": 158.598,
+        "p95": 201.104,
+        "min": 123.928,
+        "max": 304.48,
+        "std": 28.035
+      },
+      "throughput_fps_total": 6.1661,
+      "throughput_fps_inference": 6.4264,
+      "efficiency_fps_per_100pct_cpu": 3.3513,
+      "process_cpu_percent": {
+        "n": 150,
+        "mean": 183.993,
+        "median": 187.95,
+        "p95": 212.1,
+        "min": 117.5,
+        "max": 236.2,
+        "std": 18.878
+      },
+      "system_cpu_percent": {
+        "n": 150,
+        "mean": 60.623,
+        "median": 61.7,
+        "p95": 89.51,
+        "min": 27.8,
+        "max": 99.3,
+        "std": 14.837
+      },
+      "rss_mb": {
+        "n": 150,
+        "mean": 321.984,
+        "median": 327.9,
+        "p95": 329.441,
+        "min": 308.504,
+        "max": 329.449,
+        "std": 9.489
+      },
+      "sys_ram_avail_gb": {
+        "n": 150,
+        "mean": 0.819,
+        "median": 0.833,
+        "p95": 0.863,
+        "min": 0.762,
+        "max": 0.868,
+        "std": 0.031
+      },
+      "per_round_mean_total_ms": {
+        "round_1": 163.277,
+        "round_2": 168.859,
+        "round_3": 154.395
+      },
+      "numerical_consistency_vs_ort2t": {
+        "max_abs_diff": 0.002319,
+        "allclose_1e4": true,
+        "allclose_1e3": true,
+        "detections_count_unique": [
+          0
+        ],
+        "reference_detections_count": 0
+      }
+    },
+    "ov_cpu_4t": {
+      "runtime_meta": {
+        "runtime": "openvino 2026.5.0-23836-f36b4c17f38-releases/2026/5",
+        "device": "['CPU']",
+        "threads": "INFERENCE_NUM_THREADS=4, NUM_STREAMS=1",
+        "precision": "<Type: 'float32'>"
+      },
+      "samples": 150,
+      "compile_ms": {
+        "n": 3,
+        "mean": 374.086,
+        "median": 365.581,
+        "p95": 412.161,
+        "min": 339.341,
+        "max": 417.336,
+        "std": 39.687
+      },
+      "preprocess_ms": {
+        "n": 150,
+        "mean": 7.275,
+        "median": 6.938,
+        "p95": 10.043,
+        "min": 5.205,
+        "max": 13.166,
+        "std": 1.636
+      },
+      "inference_ms": {
+        "n": 150,
+        "mean": 98.173,
+        "median": 93.302,
+        "p95": 126.406,
+        "min": 77.412,
+        "max": 268.589,
+        "std": 22.991
+      },
+      "postprocess_ms": {
+        "n": 150,
+        "mean": 0.409,
+        "median": 0.357,
+        "p95": 0.624,
+        "min": 0.284,
+        "max": 1.541,
+        "std": 0.191
+      },
+      "total_ms": {
+        "n": 150,
+        "mean": 105.857,
+        "median": 100.781,
+        "p95": 135.479,
+        "min": 83.415,
+        "max": 280.155,
+        "std": 24.041
+      },
+      "throughput_fps_total": 9.4467,
+      "throughput_fps_inference": 10.1861,
+      "efficiency_fps_per_100pct_cpu": 2.8753,
+      "process_cpu_percent": {
+        "n": 150,
+        "mean": 328.551,
+        "median": 344.0,
+        "p95": 415.6,
+        "min": 153.6,
+        "max": 465.4,
+        "std": 59.686
+      },
+      "system_cpu_percent": {
+        "n": 150,
+        "mean": 74.441,
+        "median": 73.5,
+        "p95": 95.14,
+        "min": 43.8,
+        "max": 100.0,
+        "std": 12.396
+      },
+      "rss_mb": {
+        "n": 150,
+        "mean": 334.098,
+        "median": 328.172,
+        "p95": 383.02,
+        "min": 313.086,
+        "max": 383.027,
+        "std": 24.539
+      },
+      "sys_ram_avail_gb": {
+        "n": 150,
+        "mean": 0.798,
+        "median": 0.801,
+        "p95": 0.849,
+        "min": 0.72,
+        "max": 0.858,
+        "std": 0.031
+      },
+      "per_round_mean_total_ms": {
+        "round_1": 95.026,
+        "round_2": 110.41,
+        "round_3": 112.134
+      },
+      "numerical_consistency_vs_ort2t": {
+        "max_abs_diff": 0.002319,
+        "allclose_1e4": true,
+        "allclose_1e3": true,
+        "detections_count_unique": [
+          0
+        ],
+        "reference_detections_count": 0
+      }
+    },
+    "ov_gpu": {
+      "runtime_meta": {
+        "runtime": "openvino 2026.5.0-23836-f36b4c17f38-releases/2026/5",
+        "device": "['GPU.0']",
+        "threads": "GPU device",
+        "precision": "<Type: 'float16'>"
+      },
+      "samples": 150,
+      "compile_ms": {
+        "n": 3,
+        "mean": 724.41,
+        "median": 738.634,
+        "p95": 751.906,
+        "min": 681.214,
+        "max": 753.381,
+        "std": 38.128
+      },
+      "preprocess_ms": {
+        "n": 150,
+        "mean": 6.278,
+        "median": 6.03,
+        "p95": 8.564,
+        "min": 4.255,
+        "max": 11.016,
+        "std": 1.321
+      },
+      "inference_ms": {
+        "n": 150,
+        "mean": 18.95,
+        "median": 18.755,
+        "p95": 20.803,
+        "min": 17.242,
+        "max": 25.306,
+        "std": 1.159
+      },
+      "postprocess_ms": {
+        "n": 150,
+        "mean": 0.352,
+        "median": 0.309,
+        "p95": 0.523,
+        "min": 0.233,
+        "max": 1.201,
+        "std": 0.138
+      },
+      "total_ms": {
+        "n": 150,
+        "mean": 25.58,
+        "median": 25.249,
+        "p95": 29.136,
+        "min": 22.923,
+        "max": 34.133,
+        "std": 1.904
+      },
+      "throughput_fps_total": 39.093,
+      "throughput_fps_inference": 52.7704,
+      "efficiency_fps_per_100pct_cpu": 36.9032,
+      "process_cpu_percent": {
+        "n": 150,
+        "mean": 105.934,
+        "median": 100.8,
+        "p95": 208.3,
+        "min": 0.0,
+        "max": 252.0,
+        "std": 56.216
+      },
+      "system_cpu_percent": {
+        "n": 150,
+        "mean": 49.12,
+        "median": 41.7,
+        "p95": 100.0,
+        "min": 12.5,
+        "max": 100.0,
+        "std": 25.039
+      },
+      "rss_mb": {
+        "n": 150,
+        "mean": 372.874,
+        "median": 364.703,
+        "p95": 395.822,
+        "min": 357.598,
+        "max": 395.832,
+        "std": 16.495
+      },
+      "sys_ram_avail_gb": {
+        "n": 150,
+        "mean": 0.748,
+        "median": 0.749,
+        "p95": 0.781,
+        "min": 0.715,
+        "max": 0.781,
+        "std": 0.02
+      },
+      "per_round_mean_total_ms": {
+        "round_1": 24.909,
+        "round_2": 25.36,
+        "round_3": 26.47
+      },
+      "numerical_consistency_vs_ort2t": {
+        "max_abs_diff": 28.64,
+        "allclose_1e4": false,
+        "allclose_1e3": false,
+        "detections_count_unique": [
+          0
+        ],
+        "reference_detections_count": 0
+      }
+    }
+  }
+}

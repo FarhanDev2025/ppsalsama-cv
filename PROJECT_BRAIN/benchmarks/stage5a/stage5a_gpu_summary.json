@@ -1,0 +1,158 @@
+{
+  "csv": {
+    "file": "stage4c_gpu_5a_20261209_190451.csv",
+    "sha256": "1377c5d5769c6d986f9f6193294ce7e7cf7515a9e4cdf64c2af1eb1c78f73cb1",
+    "columns": 26,
+    "total_rows": 2186,
+    "total_duration_s": 137.174,
+    "lab_active_duration_s": 130.1,
+    "non_finite": 0,
+    "max_sum_err": 0.0,
+    "modes": {
+      "lab_active": 2077,
+      "monitoring": 109
+    },
+    "fallbacks": {
+      "False": 2077,
+      "": 109
+    },
+    "face_counts": {
+      "1": 1922,
+      "0": 155,
+      "": 109
+    },
+    "preview_fps": 15.9286,
+    "gaps_gt_300_count": 0,
+    "gaps_gt_300_ms": [],
+    "delta_ai_counter": 1860,
+    "ai_fps": 14.2967,
+    "det_all_mean_ms": 54.422,
+    "det_all_p95_ms": 68.446,
+    "trk_all_mean_ms": 2.3211,
+    "trk_all_p95_ms": 4.9003,
+    "active_face_samples": 1651,
+    "det_active_mean_ms": 54.253,
+    "det_active_p95_ms": 68.569,
+    "trk_active_mean_ms": 2.5004,
+    "trk_active_p95_ms": 5.0615,
+    "trk_active_max_ms": 16.4301,
+    "cpu_mean_pct": 195.01,
+    "ram_mean_mb": 261.45,
+    "monitoring_rows": 109,
+    "monitoring_zero_ai_and_tracking": true
+  },
+  "observations": {
+    "file": "stage4c_gpu_5a_20261209_190451_obs.jsonl",
+    "sha256": "fc017c1ccdc62af9bc59ff92a455cf07846814f59cb0a27168cc9c2671c1be0e",
+    "total_obs_rows": 502,
+    "unique_sessions_count": 2,
+    "sessions_short": [
+      "e6243c7e",
+      "8fde1ab6"
+    ],
+    "tracks_per_session": {
+      "e6243c7e": [
+        "1",
+        "2",
+        "3"
+      ],
+      "8fde1ab6": [
+        "1"
+      ]
+    },
+    "max_track_count": 1,
+    "duplicate_obs_when_single_face": 0,
+    "mode_transitions": [
+      {
+        "t_rel_s": 0.015,
+        "mode": "lab_active",
+        "state": "running"
+      },
+      {
+        "t_rel_s": 121.968,
+        "mode": "monitoring",
+        "state": "running"
+      },
+      {
+        "t_rel_s": 128.734,
+        "mode": "lab_active",
+        "state": "running"
+      }
+    ],
+    "errors_count": 0,
+    "final_state": "stopped",
+    "track_timeline": [
+      {
+        "t_rel_s": 0.015,
+        "mode": "lab_active",
+        "session": "e6243c7e",
+        "face_count": 1,
+        "track_ids": [
+          "1"
+        ]
+      },
+      {
+        "t_rel_s": 86.515,
+        "mode": "lab_active",
+        "session": "e6243c7e",
+        "face_count": 0,
+        "track_ids": []
+      },
+      {
+        "t_rel_s": 90.593,
+        "mode": "lab_active",
+        "session": "e6243c7e",
+        "face_count": 1,
+        "track_ids": [
+          "2"
+        ]
+      },
+      {
+        "t_rel_s": 99.812,
+        "mode": "lab_active",
+        "session": "e6243c7e",
+        "face_count": 0,
+        "track_ids": []
+      },
+      {
+        "t_rel_s": 105.609,
+        "mode": "lab_active",
+        "session": "e6243c7e",
+        "face_count": 1,
+        "track_ids": [
+          "3"
+        ]
+      },
+      {
+        "t_rel_s": 121.968,
+        "mode": "monitoring",
+        "session": null,
+        "face_count": null,
+        "track_ids": []
+      },
+      {
+        "t_rel_s": 128.734,
+        "mode": "lab_active",
+        "session": null,
+        "face_count": null,
+        "track_ids": []
+      },
+      {
+        "t_rel_s": 129.015,
+        "mode": "lab_active",
+        "session": "8fde1ab6",
+        "face_count": 1,
+        "track_ids": [
+          "1"
+        ]
+      },
+      {
+        "t_rel_s": 137.328,
+        "mode": "lab_active",
+        "session": null,
+        "face_count": null,
+        "track_ids": []
+      }
+    ]
+  }
+}

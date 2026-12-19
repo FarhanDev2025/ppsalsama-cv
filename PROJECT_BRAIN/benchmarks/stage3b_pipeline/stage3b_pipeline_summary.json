@@ -1,0 +1,156 @@
+{
+  "pipeline_active_tracking_overhead": {
+    "active_frame_count": 215,
+    "tracking_ms_mean": 2.3573,
+    "tracking_ms_median": 2.2487,
+    "tracking_ms_p95": 4.3781,
+    "tracking_ms_max": 6.3702
+  },
+  "rss_mb": {
+    "start": 63.84,
+    "end": 115.72
+  },
+  "scenarios": {
+    "P1_single_moving": {
+      "scenario": "P1_single_moving",
+      "frames_target": 50,
+      "frames_observed": 50,
+      "unique_sessions": 1,
+      "expected_gt_post_warmup": 48,
+      "matched_post_warmup": 48,
+      "continuity_ratio": 1.0,
+      "id_switches": 0,
+      "track_loss_events": 0,
+      "duplicate_track_frames": 0,
+      "max_active_tracks": 1,
+      "tracking_ms_active_mean": 2.163,
+      "tracking_ms_active_p95": 3.5615,
+      "tracking_ms_active_max": 3.99,
+      "cap_released": true,
+      "threads_stopped": true
+    },
+    "P2_two_moving": {
+      "scenario": "P2_two_moving",
+      "frames_target": 50,
+      "frames_observed": 50,
+      "unique_sessions": 1,
+      "expected_gt_post_warmup": 96,
+      "matched_post_warmup": 96,
+      "continuity_ratio": 1.0,
+      "id_switches": 0,
+      "track_loss_events": 0,
+      "duplicate_track_frames": 0,
+      "max_active_tracks": 2,
+      "tracking_ms_active_mean": 2.6528,
+      "tracking_ms_active_p95": 4.4132,
+      "tracking_ms_active_max": 6.3702,
+      "cap_released": true,
+      "threads_stopped": true
+    },
+    "P3_three_moving": {
+      "scenario": "P3_three_moving",
+      "frames_target": 50,
+      "frames_observed": 50,
+      "unique_sessions": 1,
+      "expected_gt_post_warmup": 144,
+      "matched_post_warmup": 144,
+      "continuity_ratio": 1.0,
+      "id_switches": 0,
+      "track_loss_events": 0,
+      "duplicate_track_frames": 0,
+      "max_active_tracks": 3,
+      "tracking_ms_active_mean": 3.2888,
+      "tracking_ms_active_p95": 4.9928,
+      "tracking_ms_active_max": 5.718,
+      "cap_released": true,
+      "threads_stopped": true
+    },
+    "P4_occlusion_5f": {
+      "scenario": "P4_occlusion_5f",
+      "frames_target": 40,
+      "frames_observed": 40,
+      "unique_sessions": 1,
+      "expected_gt_post_warmup": 33,
+      "matched_post_warmup": 33,
+      "continuity_ratio": 1.0,
+      "id_switches": 0,
+      "track_loss_events": 0,
+      "duplicate_track_frames": 0,
+      "max_active_tracks": 1,
+      "tracking_ms_active_mean": 1.5514,
+      "tracking_ms_active_p95": 2.6606,
+      "tracking_ms_active_max": 3.2866,
+      "cap_released": true,
+      "threads_stopped": true
+    },
+    "P5_expiry_20f": {
+      "scenario": "P5_expiry_20f",
+      "frames_target": 50,
+      "frames_observed": 50,
+      "unique_sessions": 1,
+      "expected_gt_post_warmup": 28,
+      "matched_post_warmup": 26,
+      "continuity_ratio": 0.9286,
+      "id_switches": 1,
+      "track_loss_events": 2,
+      "duplicate_track_frames": 0,
+      "max_active_tracks": 1,
+      "tracking_ms_active_mean": 1.5763,
+      "tracking_ms_active_p95": 2.5354,
+      "tracking_ms_active_max": 3.4678,
+      "cap_released": true,
+      "threads_stopped": true,
+      "expired_cleanly_at_gap_end": true,
+      "new_id_after_expiry": true
+    }
+  },
+  "lifecycle": {
+    "mode_switch": {
+      "session_1": "3100e43d8f284f08a0028357720f2a8c",
+      "session_1_tracks": [
+        "1"
+      ],
+      "monitoring_observation_is_none": true,
+      "monitoring_sample_count": 14,
+      "monitoring_zero_detection_ms": true,
+      "monitoring_zero_tracking_ms": true,
+      "monitoring_null_face_count": true,
+      "monitoring_detector_calls_delta": 0,
+      "session_2": "b7528bdb383141bab45f38337ea001a5",
+      "session_2_tracks": [
+        "1"
+      ],
+      "session_changed_after_mode_switch": true,
+      "session_2_first_obs_has_zero_stale_tracks": true
+    },
+    "stop_start": {
+      "stopped_and_released_between_runs": true,
+      "session_3": "a04686fd79d1442db8d124404444e646",
+      "session_3_tracks": [
+        "1"
+      ],
+      "session_changed_after_stop_start": true,
+      "final_close_released_all": true
+    },
+    "csv_v2": {
+      "http_status": 200,
+      "columns_count": 26,
+      "columns_match_contract": true,
+      "rows_exported": 22,
+      "non_finite_count": 0,
+      "has_both_modes": true
+    }
+  },
+  "gates": {
+    "G1_single_continuity_ge_0_98_0_dup": true,
+    "G2_two_obj_continuity_ge_0_98_0_dup": true,
+    "G3_three_obj_continuity_ge_0_98_0_dup": true,
+    "G4_occlusion_5f_preserved_0_switch": true,
+    "G5_expiry_20f_clean_and_new_id": true,
+    "G6_monitoring_zero_ai_and_tracking": true,
+    "G7_session_reset_mode_switch_and_stop_start": true,
+    "G8_csv_v2_consistent": true,
+    "G9_active_tracking_p95_le_10ms": true
+  },
+  "all_gates_pass": true
+}

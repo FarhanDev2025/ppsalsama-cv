@@ -1,0 +1,267 @@
+{
+  "hashes_verified": {
+    "yolo_sha256_match": true,
+    "mbf_sha256_match": true
+  },
+  "dual_gpu_repeated": false,
+  "patterns": {
+    "dual_runtime_hybrid": {
+      "pattern": "dual_runtime_hybrid",
+      "rounds_passed": 3,
+      "rounds_failed": [],
+      "samples": 90,
+      "compile_ms": {
+        "yolo_first": 596.11,
+        "yolo_warm_mean": 530.67,
+        "mbf_mean": 90.58
+      },
+      "latency_ms": {
+        "yolo_gpu_mean": 30.5736,
+        "yolo_gpu_p95": 32.7233,
+        "arcface_cpu_mean": 33.5315,
+        "arcface_cpu_p95": 49.5663,
+        "combined_mean": 64.1107,
+        "combined_p95": 82.1452,
+        "est_combined_fps": 15.6
+      },
+      "resources": {
+        "cpu_mean_pct": 166.48,
+        "rss_before_mean_mb": 31.84,
+        "rss_after_yolo_mean_mb": 223.1,
+        "rss_after_both_mean_mb": 244.41,
+        "rss_peak_mean_mb": 262.23,
+        "rss_after_close_mean_mb": 204.26,
+        "sys_avail_min_after_mb": 822.5
+      },
+      "per_round": [
+        {
+          "pattern": "dual_runtime_hybrid",
+          "round": 1,
+          "status": "PASS",
+          "yolo_device": "['GPU.0']",
+          "yolo_precision": "FP32",
+          "yolo_shape": [
+            1,
+            5,
+            8400
+          ],
+          "mbf_device": "CPU (ORT 2t FP32)",
+          "mbf_precision": "FP32",
+          "mbf_shape": [
+            1,
+            512
+          ],
+          "yolo_outputs_valid": true,
+          "mbf_outputs_valid": true,
+          "mbf_l2_norm": 9.934335,
+          "yolo_compile_ms": 596.11,
+          "mbf_compile_ms": 121.12,
+          "warmup_ms": 623.67,
+          "cpu_mean_pct": 169.29,
+          "rss_before_mb": 31.9,
+          "rss_after_yolo_mb": 223.35,
+          "rss_after_both_mb": 243.88,
+          "rss_peak_mb": 261.89,
+          "rss_after_close_mb": 204.54,
+          "sys_avail_before_mb": 1064.8,
+          "sys_avail_after_mb": 900.9
+        },
+        {
+          "pattern": "dual_runtime_hybrid",
+          "round": 2,
+          "status": "PASS",
+          "yolo_device": "['GPU.0']",
+          "yolo_precision": "FP32",
+          "yolo_shape": [
+            1,
+            5,
+            8400
+          ],
+          "mbf_device": "CPU (ORT 2t FP32)",
+          "mbf_precision": "FP32",
+          "mbf_shape": [
+            1,
+            512
+          ],
+          "yolo_outputs_valid": true,
+          "mbf_outputs_valid": true,
+          "mbf_l2_norm": 10.462775,
+          "yolo_compile_ms": 557.2,
+          "mbf_compile_ms": 83.96,
+          "warmup_ms": 586.03,
+          "cpu_mean_pct": 164.59,
+          "rss_before_mb": 31.77,
+          "rss_after_yolo_mb": 223.37,
+          "rss_after_both_mb": 244.69,
+          "rss_peak_mb": 262.63,
+          "rss_after_close_mb": 203.13,
+          "sys_avail_before_mb": 1045.8,
+          "sys_avail_after_mb": 822.5
+        },
+        {
+          "pattern": "dual_runtime_hybrid",
+          "round": 3,
+          "status": "PASS",
+          "yolo_device": "['GPU.0']",
+          "yolo_precision": "FP32",
+          "yolo_shape": [
+            1,
+            5,
+            8400
+          ],
+          "mbf_device": "CPU (ORT 2t FP32)",
+          "mbf_precision": "FP32",
+          "mbf_shape": [
+            1,
+            512
+          ],
+          "yolo_outputs_valid": true,
+          "mbf_outputs_valid": true,
+          "mbf_l2_norm": 10.609309,
+          "yolo_compile_ms": 504.15,
+          "mbf_compile_ms": 66.65,
+          "warmup_ms": 668.52,
+          "cpu_mean_pct": 165.55,
+          "rss_before_mb": 31.85,
+          "rss_after_yolo_mb": 222.59,
+          "rss_after_both_mb": 244.66,
+          "rss_peak_mb": 262.16,
+          "rss_after_close_mb": 205.12,
+          "sys_avail_before_mb": 985.3,
+          "sys_avail_after_mb": 848.6
+        }
+      ],
+      "pass": true
+    },
+    "single_runtime_hetero_hybrid": {
+      "pattern": "single_runtime_hetero_hybrid",
+      "rounds_passed": 3,
+      "rounds_failed": [],
+      "samples": 90,
+      "compile_ms": {
+        "yolo_first": 569.02,
+        "yolo_warm_mean": 598.68,
+        "mbf_mean": 2244.49
+      },
+      "latency_ms": {
+        "yolo_gpu_mean": 29.974,
+        "yolo_gpu_p95": 31.6559,
+        "arcface_cpu_mean": 35.8251,
+        "arcface_cpu_p95": 40.6834,
+        "combined_mean": 65.8057,
+        "combined_p95": 71.129,
+        "est_combined_fps": 15.2
+      },
+      "resources": {
+        "cpu_mean_pct": 128.46,
+        "rss_before_mean_mb": 31.86,
+        "rss_after_yolo_mean_mb": 207.54,
+        "rss_after_both_mean_mb": 265.64,
+        "rss_peak_mean_mb": 279.49,
+        "rss_after_close_mean_mb": 180.66,
+        "sys_avail_min_after_mb": 816.9
+      },
+      "per_round": [
+        {
+          "pattern": "single_runtime_hetero_hybrid",
+          "round": 1,
+          "status": "PASS",
+          "yolo_device": "['GPU.0']",
+          "yolo_precision": "FP32",
+          "yolo_shape": [
+            1,
+            5,
+            8400
+          ],
+          "mbf_device": "['CPU'] (OV CPU 2t)",
+          "mbf_precision": "FP32",
+          "mbf_shape": [
+            1,
+            512
+          ],
+          "yolo_outputs_valid": true,
+          "mbf_outputs_valid": true,
+          "mbf_l2_norm": 9.934335,
+          "yolo_compile_ms": 569.02,
+          "mbf_compile_ms": 616.18,
+          "warmup_ms": 666.29,
+          "cpu_mean_pct": 128.51,
+          "rss_before_mb": 31.84,
+          "rss_after_yolo_mb": 207.48,
+          "rss_after_both_mb": 264.52,
+          "rss_peak_mb": 277.7,
+          "rss_after_close_mb": 181.23,
+          "sys_avail_before_mb": 955.5,
+          "sys_avail_after_mb": 816.9
+        },
+        {
+          "pattern": "single_runtime_hetero_hybrid",
+          "round": 2,
+          "status": "PASS",
+          "yolo_device": "['GPU.0']",
+          "yolo_precision": "FP32",
+          "yolo_shape": [
+            1,
+            5,
+            8400
+          ],
+          "mbf_device": "['CPU'] (OV CPU 2t)",
+          "mbf_precision": "FP32",
+          "mbf_shape": [
+            1,
+            512
+          ],
+          "yolo_outputs_valid": true,
+          "mbf_outputs_valid": true,
+          "mbf_l2_norm": 10.462777,
+          "yolo_compile_ms": 542.51,
+          "mbf_compile_ms": 5815.46,
+          "warmup_ms": 702.4,
+          "cpu_mean_pct": 132.9,
+          "rss_before_mb": 31.87,
+          "rss_after_yolo_mb": 207.5,
+          "rss_after_both_mb": 266.31,
+          "rss_peak_mb": 280.48,
+          "rss_after_close_mb": 180.13,
+          "sys_avail_before_mb": 947.4,
+          "sys_avail_after_mb": 849.6
+        },
+        {
+          "pattern": "single_runtime_hetero_hybrid",
+          "round": 3,
+          "status": "PASS",
+          "yolo_device": "['GPU.0']",
+          "yolo_precision": "FP32",
+          "yolo_shape": [
+            1,
+            5,
+            8400
+          ],
+          "mbf_device": "['CPU'] (OV CPU 2t)",
+          "mbf_precision": "FP32",
+          "mbf_shape": [
+            1,
+            512
+          ],
+          "yolo_outputs_valid": true,
+          "mbf_outputs_valid": true,
+          "mbf_l2_norm": 10.609312,
+          "yolo_compile_ms": 654.86,
+          "mbf_compile_ms": 301.82,
+          "warmup_ms": 684.78,
+          "cpu_mean_pct": 123.96,
+          "rss_before_mb": 31.86,
+          "rss_after_yolo_mb": 207.64,
+          "rss_after_both_mb": 266.09,
+          "rss_peak_mb": 280.28,
+          "rss_after_close_mb": 180.62,
+          "sys_avail_before_mb": 983.2,
+          "sys_avail_after_mb": 877.7
+        }
+      ],
+      "pass": true
+    }
+  },
+  "any_hybrid_pattern_pass": true,
+  "scientific_disclaimer": "Isolated synthetic hybrid resource validation only; alignment, identity matching, and attendance remain NOT IMPLEMENTED / NOT TESTED."
+}

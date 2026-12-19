@@ -1,0 +1,10 @@
+{
+  "family": "YOLOv8-face",
+  "file": "yolov8-face.onnx",
+  "source_url": "REQUIRED: exact upstream revision and weight URL",
+  "license": "REQUIRED: weight-specific license",
+  "license_reviewed": false,
+  "sha256": "REQUIRED",
+  "input_size": 640,
+  "output_contract": "1x5xN_xywh_face_probability"
+}

@@ -1,0 +1,23 @@
+{
+  "scenario": "cam007_r1",
+  "recorded_at_utc": "2026-12-18T09:15:04.399136+00:00",
+  "warmup_s": 10.0,
+  "duration_s": 60.0,
+  "aborted_early": false,
+  "session_id": "6736432a4b584e5bb6f4a34cc4662819",
+  "actual_backend": "onnxruntime_cpu",
+  "camera": {
+    "reported_width": 1920.0,
+    "reported_height": 1080.0,
+    "reported_fps": 30.00003000003
+  },
+  "initial_cutoff_ts": "2026-12-18T09:01:32.309305+00:00",
+  "post_warmup_cutoff_ts": "2026-12-18T09:14:04.064384+00:00",
+  "csv_path": "C:\\Users\\MAHTUM\\Documents\\Codex\\2026-12-08\\files-pasted-by-the-user-master\\outputs\\Pesantren_AI_Computer_Vision\\PROJECT_BRAIN\\benchmarks\\d061\\d061_cam007_r1_20261218_161046.csv",
+  "csv_sha256": "683e7e9eb15ad87cd6992e9729206de7a80d223bceaba5cfa16b8ba9310aefe2",
+  "obs_path": "C:\\Users\\MAHTUM\\Documents\\Codex\\2026-12-08\\files-pasted-by-the-user-master\\outputs\\Pesantren_AI_Computer_Vision\\PROJECT_BRAIN\\benchmarks\\d061\\d061_cam007_r1_20261218_161046_obs.jsonl",
+  "obs_sha256": "072c897bd1d4efab1cb2f4b986b18768a832571c25bc79b0aa669bbc4ddc0d92",
+  "csv_rows": 962,
+  "obs_rows": 225,
+  "wrap_warnings": 0
+}

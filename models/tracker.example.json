@@ -1,0 +1,9 @@
+{
+  "family": "MobileNetV2-ImageNet-features",
+  "file": "mobilenet-features.onnx",
+  "source_url": "REQUIRED: exact upstream revision",
+  "license": "REQUIRED",
+  "license_reviewed": false,
+  "sha256": "REQUIRED",
+  "input_contract": "RGB_NCHW_224_IMAGENET"
+}

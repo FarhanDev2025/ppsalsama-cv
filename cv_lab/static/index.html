@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pesantren CV · Laboratorium Mandiri</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside id="sidebar" class="sidebar" aria-label="Navigasi tujuh menu laboratorium">
+    <div class="brand">
+      <div class="brand-kicker">PESANTREN AI · CV LAB</div>
+      <div class="brand-title">Laboratorium Mandiri</div>
+      <p class="brand-sub">Port 8765 · SQLite Lokal · Tanpa Sentuh Aplikasi Utama</p>
+    </div>
+    <nav class="nav-list">
+      <button class="nav-item active" data-menu="menu-1" type="button">
+        <span class="nav-label"><span class="nav-num">1</span>Dashboard</span>
+        <span class="stage-chip">D063</span>
+      </button>
+      <button class="nav-item" data-menu="menu-2" type="button">
+        <span class="nav-label"><span class="nav-num">2</span>Registrasi Peserta</span>
+        <span class="stage-chip">D064</span>
+      </button>
+      <button class="nav-item" data-menu="menu-3" type="button">
+        <span class="nav-label"><span class="nav-num">3</span>Live Camera</span>
+        <span class="stage-chip">D065</span>
+      </button>
+      <button class="nav-item" data-menu="menu-4" type="button">
+        <span class="nav-label"><span class="nav-num">4</span>AI Model Testing</span>
+        <span class="stage-chip">D065</span>
+      </button>
+      <button class="nav-item" data-menu="menu-5" type="button">
+        <span class="nav-label"><span class="nav-num">5</span>Simulasi Presensi KBM</span>
+        <span class="stage-chip">D066</span>
+      </button>
+      <button class="nav-item" data-menu="menu-6" type="button">
+        <span class="nav-label"><span class="nav-num">6</span>Dual-Mode Processing</span>
+        <span class="stage-chip">D067</span>
+      </button>
+      <button class="nav-item" data-menu="menu-7" type="button">
+        <span class="nav-label"><span class="nav-num">7</span>Riwayat Pengujian</span>
+        <span class="stage-chip">D068</span>
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <div><strong>Batas Ruang Lingkup</strong></div>
+      <div>Tracking anonim YOLOv8 + Deep SORT. ArcFace hanya uji inferensi terisolasi. Tanpa penyimpanan foto atau embedding biometrik.</div>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="menuToggle" class="menu-toggle" type="button">Menu</button>
+        <h1 id="activeMenuTitle" class="topbar-title">Menu 1 — Dashboard Utama Laboratorium</h1>
+      </div>
+      <div class="status-strip">
+        <span id="hdrServer" class="chip info"><span class="dot"></span>Server 8765: Memuat</span>
+        <span id="hdrCamera" class="chip warn"><span class="dot"></span>Kamera: stopped</span>
+        <span id="hdrMode" class="chip info"><span class="dot"></span>Mode: —</span>
+        <span id="hdrBackend" class="chip ok"><span class="dot"></span>Backend: onnxruntime_cpu</span>
+        <span id="hdrModels" class="chip ok"><span class="dot"></span>Model AI: Memuat</span>
+        <button id="refreshDashboard" type="button">Segarkan</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <div id="globalError" class="error-banner" role="alert" style="display:none"></div>
+
+      <!-- MENU 1: DASHBOARD -->
+      <section id="panel-menu-1" class="menu-panel active" aria-labelledby="activeMenuTitle">
+        <div class="provenance-bar">
+          <span class="pill yes">DATA AKTUAL RUNTIME</span>
+          <span class="pill partial">HASIL FISIK CAM-001..012 (12/12 Terlaksana, Bukan 12/12 PASS)</span>
+          <span class="pill info">UJI TERISOLASI / SINTETIS (ArcFace)</span>
+          <span class="pill info">SIMULASI LOKAL (SQLite Terisolasi)</span>
+        </div>
+
+        <div id="dashLoading" class="loading-state" style="display:none">Memuat ringkasan dashboard laboratorium...</div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label"><span>Status Server &amp; Kamera</span><span class="pill yes">Aktual</span></div>
+            <div class="kpi-val"><span id="kpiServer">—</span> / <span id="kpiCamera">—</span></div>
+            <div id="kpiCameraSub" class="kpi-sub">Resolusi: —</div>
+            <div id="kpiServerSub" class="kpi-sub">127.0.0.1:8765</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>Preview &amp; AI Throughput</span><span class="pill yes">Aktual</span></div>
+            <div class="kpi-val"><span id="kpiPreviewFps">—</span> · <span id="kpiAiFps">—</span></div>
+            <div id="kpiPreviewFpsSub" class="kpi-sub">Browser: —</div>
+            <div id="kpiAiFpsSub" class="kpi-sub">Total AI: —</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>Latensi Deteksi &amp; Tracking</span><span class="pill yes">Aktual</span></div>
+            <div id="kpiLatency" class="kpi-val">—</div>
+            <div id="kpiLatencySub" class="kpi-sub">Deteksi / Tracking terakhir</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>Penggunaan CPU &amp; RAM</span><span class="pill yes">Aktual</span></div>
+            <div id="kpiResource" class="kpi-val">—</div>
+            <div id="kpiResourceSub" class="kpi-sub">CPU Proses / RAM RSS</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>Status Tiga Model AI</span><span class="pill info">Terpisah</span></div>
+            <div id="kpiModels" class="kpi-val" style="font-size:17px">—</div>
+            <div id="kpiModelsSub" class="kpi-sub">YOLOv8 · Deep SORT · ArcFace Terisolasi</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>Jumlah Peserta Pengujian</span><span class="pill info">Simulasi Lokal</span></div>
+            <div id="kpiParticipants" class="kpi-val">0</div>
+            <div id="kpiParticipantsSub" class="kpi-sub">SQLite Lokal Terisolasi</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>Sesi Fisik / Simulasi KBM</span><span class="pill partial">Fisik + Lokal</span></div>
+            <div id="kpiSessions" class="kpi-val">12 / 0</div>
+            <div id="kpiSessionsSub" class="kpi-sub">12 sesi CAM fisik · 0 sesi KBM</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>Status Kesiapan Sistem</span><span id="camSummaryPill" class="pill partial">12/12 Terlaksana</span></div>
+            <div id="kpiReadiness" class="kpi-val">61.54%</div>
+            <div id="kpiReadinessSub" class="kpi-sub">4 PASS · 8 PARTIAL · 1 Belum Ada</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Grafik Performa Aktual (Sesi Runtime Saat Ini)</h2>
+              <p class="muted">Menampilkan FPS, latensi deteksi/tracking, dan penggunaan CPU/RAM langsung dari ring buffer telemetry (tanpa data fiktif).</p>
+            </div>
+            <button id="refreshCharts" type="button">Muat Ulang Grafik</button>
+          </div>
+          <div id="chartsEmpty" class="empty-state">
+            Belum ada sampel telemetry pada sesi server saat ini (kamera berstatus <code>stopped</code>). Jalankan kamera melalui <strong>Menu 3 — Live Camera</strong> untuk melihat grafik FPS, latensi, CPU, dan RAM aktual.
+          </div>
+          <div id="chartsGrid" class="grid-3" style="display:none">
+            <div><canvas id="chartFps" class="chart-canvas"></canvas></div>
+            <div><canvas id="chartLatency" class="chart-canvas"></canvas></div>
+            <div><canvas id="chartResource" class="chart-canvas"></canvas></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Ringkasan Validasi Kamera Fisik (CAM-001 s.d. CAM-012)</h2>
+              <p class="muted">Catatan kejujuran bukti: 12/12 skenario terlaksana dengan status aktual terpisah antara <code>PASS</code> dan <code>PARTIAL</code>.</p>
+            </div>
+            <div class="controls" style="margin:0">
+              <button type="button" data-cam-filter="ALL">Semua (12)</button>
+              <button type="button" data-cam-filter="PASS">PASS (7)</button>
+              <button type="button" data-cam-filter="PARTIAL">PARTIAL (5)</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID &amp; Tanggal</th>
+                  <th>Skenario &amp; Konfigurasi</th>
+                  <th>Status Aktual</th>
+                  <th>Metrik Terukur</th>
+                  <th>Catatan / Keterbatasan</th>
+                  <th>Artefak CSV</th>
+                </tr>
+              </thead>
+              <tbody id="dashCamBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- MENU 2: REGISTRASI PESERTA (D064 FULL) -->
+      <section id="panel-menu-2" class="menu-panel">
+        <div class="provenance-bar">
+          <span class="pill info">SQLite LOKAL TERPISAH (BUKAN POSTGRESQL UTAMA)</span>
+          <span class="pill yes">TANPA PENYIMPANAN FOTO &amp; EMBEDDING BIOMETRIK</span>
+          <span class="pill partial">POSISI 5 ARAH: KUALITAS OTOMATIS + KONFIRMASI POSISI MANUAL</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label"><span>Peserta Terdaftar</span><span class="pill info">SQLite</span></div>
+            <div id="m2TotalCount" class="kpi-val">0</div>
+            <div class="kpi-sub">Total baris di <code>lab_participants</code></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>Peserta Aktif</span><span class="pill yes">Aktif</span></div>
+            <div id="m2ActiveCount" class="kpi-val">0</div>
+            <div class="kpi-sub">Siap dipilih di simulasi KBM</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>Lolos 5 Posisi Kualitas</span><span class="pill yes">5/5</span></div>
+            <div id="m2FivePoseCount" class="kpi-val">0</div>
+            <div class="kpi-sub">Depan · Kanan · Kiri · Atas · Bawah</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>Target Pemeriksaan Aktif</span><span class="pill partial">Terpilih</span></div>
+            <div id="m2SelectedIdBadge" class="kpi-val" style="font-size:17px">Belum dipilih</div>
+            <div id="m2SelectedSub" class="kpi-sub">Pilih peserta di tabel bawah</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Kolom Kiri: Form & Tabel Manajemen Peserta -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 id="regFormTitle">Tambah Peserta Pengujian Baru</h2>
+                <p class="muted">Identitas peserta menggunakan ID unik terdaftar (bukan pencocokan biometrik atau Track ID).</p>
+              </div>
+              <button id="regNewBtn" class="btn-sm" type="button">+ Peserta Baru</button>
+            </div>
+
+            <form id="regForm" novalidate>
+              <div class="form-grid">
+                <label class="field">ID Peserta Unik *
+                  <input id="regId" type="text" maxlength="40" placeholder="Mis. Uji-001" required>
+                </label>
+                <label class="field">Nama Peserta *
+                  <input id="regName" type="text" maxlength="100" placeholder="Mis. Ahmad Fauzi" required>
+                </label>
+                <label class="field">Kelas Pengujian *
+                  <input id="regClass" type="text" maxlength="40" placeholder="Mis. X-IPA-1" value="Uji-Lab" required>
+                </label>
+                <label class="field">Status Peserta
+                  <select id="regActive">
+                    <option value="true">Aktif</option>
+                    <option value="false">Nonaktif</option>
+                  </select>
+                </label>
+                <label class="field" style="grid-column:1/-1">Tanggal Registrasi Otomatis
+                  <input id="regCreatedAt" type="text" value="Otomatis terisi saat simpan" readonly>
+                </label>
+              </div>
+              <div id="regError" class="error-banner" role="alert" style="display:none"></div>
+              <div class="controls">
+                <button id="regSaveBtn" class="primary" type="submit">Simpan</button>
+                <button id="regCancelBtn" type="button">Batal</button>
+              </div>
+            </form>
+
+            <hr style="border:0;border-top:1px solid var(--border);margin:16px 0">
+
+            <h3>Manajemen Peserta Terdaftar</h3>
+            <div class="controls">
+              <input id="partSearch" type="search" placeholder="Cari nama atau ID..." style="flex:1;min-width:150px">
+              <select id="partClassFilter" aria-label="Filter kelas">
+                <option value="ALL">Semua Kelas</option>
+              </select>
+              <select id="partStatusFilter" aria-label="Filter status">
+                <option value="all">Semua Status</option>
+                <option value="active">Aktif Saja</option>
+                <option value="inactive">Nonaktif Saja</option>
+              </select>
+            </div>
+
+            <div id="partDeleteConfirm" class="confirm-bar" style="display:none">
+              <span id="partDeleteText">Hapus peserta?</span>
+              <div style="display:flex;gap:6px">
+                <button id="partConfirmDeleteBtn" class="danger btn-sm" type="button">Ya, Hapus</button>
+                <button id="partCancelDeleteBtn" class="btn-sm" type="button">Batal</button>
+              </div>
+            </div>
+
+            <div id="partEmpty" class="empty-state" style="display:none">Belum ada peserta uji yang cocok atau terdaftar di SQLite lokal.</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID &amp; Kelas</th>
+                    <th>Nama Peserta</th>
+                    <th>Status</th>
+                    <th>5 Arah</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="partTableBody"></tbody>
+              </table>
+            </div>
+
+            <div id="partSelectedStrip" class="selected-strip">
+              <span id="partSelectedText" class="muted">Belum ada peserta dipilih untuk pemeriksaan kualitas.</span>
+              <div style="display:flex;gap:6px">
+                <button id="stripDetailBtn" class="btn-sm" type="button" disabled>Detail</button>
+                <button id="stripCheckBtn" class="btn-sm primary" type="button" disabled>Cek Kualitas</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Preview Kamera & Pemeriksaan Kualitas 5 Arah -->
+          <div id="regQualityPanel" class="card">
+            <div class="card-head">
+              <div>
+                <h2>Pemeriksaan Kualitas Kamera (5 Posisi)</h2>
+                <p class="muted">Kualitas deteksi (<em>1 wajah, ketajaman, cahaya, confidence</em>) diperiksa otomatis oleh YOLOv8; kesesuaian posisi kepala dikonfirmasi manual oleh operator.</p>
+              </div>
+              <span id="regCamBadge" class="pill partial">stopped</span>
+            </div>
+
+            <div id="regTargetBanner" class="target-banner">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                <div>
+                  <div id="regTargetTitle" class="target-banner-title">Belum ada peserta aktif dipilih</div>
+                  <div id="regTargetSub" class="target-banner-sub">Klik tombol <strong>Cek Kualitas</strong> pada baris peserta di tabel untuk memulai pemeriksaan 5 posisi atau pendaftaran embedding wajah.</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                  <span id="regEmbBadge" class="pill partial">Embedding: Belum dipilih</span>
+                  <button id="enrollFaceBtn" class="btn-sm primary" type="button" disabled>Daftarkan Wajah (Embedding)</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="controls">
+              <label class="inline">Indeks USB <input id="regIndex" type="number" min="0" max="20" value="0"></label>
+              <button id="regStartCam" class="primary" type="button">Mulai kamera</button>
+              <button id="regSwitchLabMode" type="button">Mode Lab Aktif</button>
+              <button id="regStopCam" class="danger" type="button">Hentikan</button>
+            </div>
+
+            <canvas id="regPreviewCanvas" aria-label="Preview kamera registrasi peserta"></canvas>
+
+            <div class="live-quality-strip">
+              <div class="q-metric">
+                <div class="muted">Keberadaan 1 Wajah</div>
+                <div id="qLiveFace" class="q-val">—</div>
+              </div>
+              <div class="q-metric">
+                <div class="muted">Confidence YOLOv8</div>
+                <div id="qLiveConf" class="q-val">—</div>
+              </div>
+              <div class="q-metric">
+                <div class="muted">Ketajaman (Laplacian)</div>
+                <div id="qLiveSharp" class="q-val">—</div>
+              </div>
+              <div class="q-metric">
+                <div class="muted">Pencahayaan</div>
+                <div id="qLiveBright" class="q-val">—</div>
+              </div>
+            </div>
+
+            <div id="poseChecklistWarn" class="empty-state">
+              Pilih atau daftarkan peserta terlebih dahulu, lalu aktifkan kamera dalam mode <strong>Lab aktif</strong> untuk memeriksa 5 posisi kualitas wajah.
+            </div>
+            <div id="poseCardsGrid" class="pose-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MENU 3: LIVE CAMERA (D065 FULL) -->
+      <section id="panel-menu-3" class="menu-panel">
+        <div class="provenance-bar">
+          <span class="pill yes">ENGINE KAMERA EXISTING · 1 KONEKSI MJPEG TUNGGAL</span>
+          <span class="pill info">TRACK ID SEMENTARA SESI TRACKING (BUKAN IDENTITAS PESERTA)</span>
+          <span id="m3CamStatusPill" class="pill partial">Kamera: stopped</span>
+          <span id="m3ModelsStatusPill" class="pill info">Model AI: Memuat</span>
+        </div>
+
+        <div class="cam-layout">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Kontrol Kamera &amp; Live Preview</h2>
+                <p class="muted">Menggunakan engine kamera &amp; worker existing tanpa membuat instance duplikat.</p>
+              </div>
+              <button id="m3RefreshCharts" class="btn-sm" type="button">Segarkan Grafik</button>
+            </div>
+
+            <div class="controls">
+              <label class="inline">Perangkat USB
+                <select id="m3DevicePreset" aria-label="Pilih perangkat kamera cepat">
+                  <option value="0">Kamera 0 (Default USB)</option>
+                  <option value="1">Kamera 1</option>
+                  <option value="2">Kamera 2</option>
+                </select>
+                <input id="index" type="number" min="0" max="20" value="0" aria-label="Indeks kamera">
+              </label>
+              <label class="inline">Resolusi
+                <select id="resolution" aria-label="Resolusi kamera">
+                  <option value="1920x1080">1920 × 1080 (Full HD)</option>
+                  <option value="1280x720">1280 × 720 (HD)</option>
+                  <option value="640x480">640 × 480 (VGA)</option>
+                </select>
+              </label>
+              <button class="primary" id="start" type="button">Mulai Kamera</button>
+              <button class="danger" id="stop" type="button">Hentikan Kamera</button>
+            </div>
+
+            <div class="controls">
+              <button id="m3QuickLab" class="primary btn-sm" type="button">Mode Lab Aktif</button>
+              <button id="m3QuickMon" class="btn-sm" type="button">Mode Monitoring</button>
+              <select id="mode" aria-label="Mode pemrosesan">
+                <option value="monitoring">Monitoring · preview tanpa AI</option>
+                <option value="lab_active">Lab aktif · deteksi / tracking</option>
+              </select>
+              <button id="apply" type="button">Terapkan Mode</button>
+              <select id="backend" aria-label="Backend detektor">
+                <option value="onnxruntime_cpu">ONNX Runtime CPU · 2t FP32 (Baseline)</option>
+                <option value="openvino_gpu_fp32">OpenVINO GPU · FP32 (Eksperimental)</option>
+              </select>
+              <button id="applyBackend" type="button">Terapkan Backend</button>
+            </div>
+
+            <canvas id="preview" aria-label="Preview kamera"></canvas>
+            <p id="error" role="alert"></p>
+
+            <div class="live-quality-strip cols-5">
+              <div class="q-metric"><div class="muted">Wajah Terdeteksi</div><div id="m3FaceCount" class="q-val">0</div></div>
+              <div class="q-metric"><div class="muted">Track Aktif</div><div id="m3TrackCount" class="q-val">0</div></div>
+              <div class="q-metric"><div class="muted">Status Tracking</div><div id="m3TrackingStatus" class="q-val" style="font-size:12px">Idle</div></div>
+              <div class="q-metric"><div class="muted">Resolusi Aktual</div><div id="m3ResActual" class="q-val" style="font-size:12px">—</div></div>
+              <div class="q-metric"><div class="muted">Mode Aktif</div><div id="m3ModeActive" class="q-val" style="font-size:12px">—</div></div>
+            </div>
+
+            <h3>Deteksi YOLOv8 &amp; Track Anonim Deep SORT</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Anonymous Track ID</th><th>Confidence Deteksi</th><th>Bounding Box [x1,y1,x2,y2]</th><th>Mode</th></tr>
+                </thead>
+                <tbody id="liveDetectionsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside class="card">
+            <h2>Monitoring Performa Real-Time</h2>
+            <div class="form-grid" style="margin-bottom:14px">
+              <div class="q-metric"><div class="muted">Preview FPS</div><div id="m3KpiPrevFps" class="q-val">—</div></div>
+              <div class="q-metric"><div class="muted">AI Inference FPS</div><div id="m3KpiAiFps" class="q-val">—</div></div>
+              <div class="q-metric"><div class="muted">Detection Latency</div><div id="m3KpiDetLat" class="q-val">—</div></div>
+              <div class="q-metric"><div class="muted">Tracking Latency</div><div id="m3KpiTrkLat" class="q-val">—</div></div>
+              <div class="q-metric"><div class="muted">Processing Latency</div><div id="m3KpiProcLat" class="q-val">—</div></div>
+              <div class="q-metric"><div class="muted">CPU Usage</div><div id="m3KpiCpu" class="q-val">—</div></div>
+              <div class="q-metric"><div class="muted">RAM Usage</div><div id="m3KpiRam" class="q-val">—</div></div>
+              <div class="q-metric"><div class="muted">GPU Usage</div><div id="m3KpiGpu" class="q-val">N/A</div><div class="muted" style="font-size:11px">Tidak tersedia di telemetry</div></div>
+              <div class="q-metric"><div class="muted">Processed Frames</div><div id="m3KpiProcTotal" class="q-val">0</div></div>
+              <div class="q-metric"><div class="muted">Total AI Frames</div><div id="m3KpiAiTotal" class="q-val">0</div></div>
+              <div class="q-metric"><div class="muted">Jumlah Error</div><div id="m3KpiErrors" class="q-val">0</div></div>
+              <div class="q-metric"><div class="muted">Status Fallback</div><div id="m3KpiFallback" class="q-val" style="font-size:12px">Tidak</div></div>
+            </div>
+            <details><summary>Rincian Statistik Engine</summary><dl id="stats" class="kv-list" style="margin-top:8px"></dl></details>
+            <details><summary>Komponen Model &amp; Konfigurasi</summary><pre id="models"></pre><pre id="detector"></pre><pre id="tracker"></pre></details>
+            <details><summary>Observasi Mentah &amp; Log Perangkat</summary><pre id="observations">NOT TESTED</pre><pre id="events"></pre></details>
+          </aside>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>6 Grafik Performa Real-Time Ringan (Maks. 60 Sampel Terbaru)</h2>
+              <p class="muted">Dibatasi agar ringan pada Intel i3-N305 (RAM 8 GB). Menampilkan data telemetry aktual tanpa nilai simulasi.</p>
+            </div>
+          </div>
+          <div id="m3ChartsEmpty" class="empty-state">
+            Belum ada data telemetry pada sesi runtime saat ini. Klik <strong>Mulai Kamera</strong> untuk merekam seri performa aktual.
+          </div>
+          <div id="m3ChartsGrid" class="grid-3" style="display:none">
+            <div><canvas id="m3ChartPrevFps" class="chart-canvas"></canvas></div>
+            <div><canvas id="m3ChartAiFps" class="chart-canvas"></canvas></div>
+            <div><canvas id="m3ChartDetLat" class="chart-canvas"></canvas></div>
+            <div><canvas id="m3ChartTrkLat" class="chart-canvas"></canvas></div>
+            <div><canvas id="m3ChartCpu" class="chart-canvas"></canvas></div>
+            <div><canvas id="m3ChartRam" class="chart-canvas"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MENU 4: AI MODEL TESTING (D065 FULL 4 PANELS) -->
+      <section id="panel-menu-4" class="menu-panel">
+        <div class="provenance-bar">
+          <span class="pill yes">YOLOv8 &amp; Deep SORT: AKTIF DI ENGINE (ANONIM)</span>
+          <span class="pill info">ArcFace &amp; Facial Landmark: UJI TERISOLASI SAJA (NON-BIOMETRIK / NON-PRESENSI)</span>
+        </div>
+
+        <div class="grid-2">
+          <!-- 4A. YOLOv8 -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>A. YOLOv8 — Face Detection</h2>
+                <p class="muted">Deteksi wajah anonim (model &amp; threshold 0,4 / NMS 0,45 existing dipertahankan).</p>
+              </div>
+              <button id="runYoloTest" class="primary btn-sm" type="button">Uji Model YOLOv8</button>
+            </div>
+            <div id="m4YoloMeta" class="modal-meta-grid"></div>
+            <pre id="yoloTestOut">Klik "Uji Model YOLOv8" untuk menjalankan pengujian kontrak detektor existing (sintetis saat stopped / observasi saat kamera live).</pre>
+          </div>
+
+          <!-- 4B. Deep SORT -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>B. Deep SORT — Anonymous Tracking</h2>
+                <p class="muted">Tracking anonim <code>spatial_temporal</code> (Track ID tidak terhubung ke identitas peserta).</p>
+              </div>
+              <button id="runDeepSortTest" class="primary btn-sm" type="button">Uji Tracker (Oklusi &amp; Re-Entry)</button>
+            </div>
+            <div id="m4DeepSortMeta" class="modal-meta-grid"></div>
+            <pre id="deepsortTestOut">Klik "Uji Tracker" untuk menguji konfirmasi n_init=3, oklusi singkat (&lt; max_age), &amp; expiry/re-entry secara sintetis terisolasi.</pre>
+          </div>
+
+          <!-- 4C. ArcFace -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>C. ArcFace — Isolated Model Testing</h2>
+                <p class="muted">Menggunakan <code>POST /api/arcface/isolated-test</code> dengan tensor sintetis <code>[1,3,112,112]</code> tanpa pencocokan identitas atau presensi.</p>
+              </div>
+              <button id="runArcTest" class="primary btn-sm" type="button">Uji Mandiri ArcFace (Sintetis)</button>
+            </div>
+            <div class="controls" style="margin-top:0">
+              <label class="inline">Backend Uji
+                <select id="arcBackend" aria-label="Backend uji mandiri ArcFace">
+                  <option value="onnxruntime_cpu">ONNX Runtime CPU · 2t FP32</option>
+                  <option value="openvino_gpu_fp32">OpenVINO GPU · FP32</option>
+                </select>
+              </label>
+            </div>
+            <div id="m4ArcMeta" class="modal-meta-grid"></div>
+            <pre id="arcfaceOut">Belum dijalankan pada sesi browser ini. Kamera tidak akan dinyalakan; tidak menyimpan biometrik/identitas.</pre>
+          </div>
+
+          <!-- 4D. Facial Landmark -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>D. Facial Landmark — Verifikasi Terisolasi</h2>
+                <p class="muted">Model <code>landmarks-regression-retail-0009</code> OpenVINO IR CPU FP32 (input sintetis <code>[1,3,48,48]</code>).</p>
+              </div>
+              <button id="runLandmarkTest" class="primary btn-sm" type="button">Uji Facial Landmark (Sintetis)</button>
+            </div>
+            <div id="m4LandmarkMeta" class="modal-meta-grid"></div>
+            <pre id="landmarkTestOut">Menunggu audit status atau klik "Uji Facial Landmark (Sintetis)" untuk verifikasi terisolasi.</pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Ringkasan Validasi Teknis Tiga Komponen (Referensi D051 / Stage 5B.2)</h2>
+          <p class="muted">Pembedaan status ketat: <strong>MODEL VERIFIED</strong> (kontrak &amp; inferensi teruji) · <strong>LIVE TESTED</strong> (uji webcam nyata) · <strong>INTEGRATED</strong> (aktif di pipeline kamera). Kandidat komputasi rekomendasi terisolasi: <strong>Pola B <code>single_runtime_hetero_hybrid</code></strong>.</p>
+          <div id="validationCards" class="val-grid"></div>
+          <details style="margin-top:12px">
+            <summary>Kandidat rekomendasi &amp; batasan perangkat keras (D049/D050/D051)</summary>
+            <pre id="hybridCandidate"></pre>
+          </details>
+        </div>
+      </section>
+
+      <!-- MENU 5: SIMULASI PRESENSI KBM & HITL (D066 FULL) -->
+      <section id="panel-menu-5" class="menu-panel">
+        <div class="provenance-bar">
+          <span class="pill info">SIMULASI LOKAL · SQLITE TERISOLASI (BUKAN POSTGRESQL UTAMA)</span>
+          <span class="pill partial">JADWAL PENELITIAN: SESI 1 08.00–09.30 · ISTIRAHAT 09.30–10.00 · SESI 2 10.00–11.30</span>
+          <span class="pill yes">KAMERA: OBSERVASI ANONIM SAJA (TRACK ID TIDAK DIKAITKAN IDENTITAS)</span>
+        </div>
+
+        <!-- Bar Atas: Ringkasan Jadwal, Dataset Demo 15 Peserta, & Observasi Kamera Anonim -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Menu 5 — Simulasi Presensi KBM &amp; Human-in-the-Loop</h2>
+              <p class="muted">Alur lengkap: Registrasi peserta → Buat sesi KBM → Mulai sesi (ACTIVE) → Verifikasi ID/QR → Draft &amp; Notifikasi → Pemeriksaan Guru (REVIEW) → Koreksi Manual → Finalisasi (FINALIZED) → Audit Trail.</p>
+            </div>
+            <div class="controls" style="margin:0">
+              <button id="m5OpenCreateSessionBtn" class="primary btn-sm" type="button">+ Buat Sesi KBM (SIMULASI)</button>
+              <button id="m5DemoDatasetBtn" class="btn-sm" type="button">Buat Dataset Simulasi 15 Peserta</button>
+              <button id="m5RefreshBtn" class="btn-sm" type="button">Segarkan Sesi</button>
+            </div>
+          </div>
+
+          <div class="live-quality-strip cols-5" style="margin-bottom:0">
+            <div class="q-metric">
+              <div class="muted">Jadwal Resmi Sesi 1 / 2</div>
+              <div class="q-val" style="font-size:13px">08.00–09.30 · 10.00–11.30</div>
+              <div class="muted" style="font-size:11px">Istirahat 09.30–10.00 (Non-Sesi)</div>
+            </div>
+            <div class="q-metric">
+              <div class="muted">Mode Demonstrasi UAS</div>
+              <div class="q-val" style="font-size:13px">Durasi Singkat (SIMULASI)</div>
+              <div class="muted" style="font-size:11px">Terpisah dari jadwal penelitian</div>
+            </div>
+            <div class="q-metric">
+              <div class="muted">Kamera &amp; Mode Saat Ini</div>
+              <div id="m5CamObsState" class="q-val" style="font-size:13px">stopped · —</div>
+              <div class="muted" style="font-size:11px">Manual start/stop dari Menu 3/6</div>
+            </div>
+            <div class="q-metric">
+              <div class="muted">Observasi Anonim Live</div>
+              <div id="m5CamObsCounts" class="q-val" style="font-size:13px">Wajah: 0 · Track: 0</div>
+              <div class="muted" style="font-size:11px">Tanpa pencocokan biometrik</div>
+            </div>
+            <div class="q-metric">
+              <div class="muted">Penyimpanan Lokal SQLite</div>
+              <div id="m5StoreStats" class="q-val" style="font-size:13px">0 Peserta · 0 Sesi</div>
+              <div class="muted" style="font-size:11px">UJI-001 tetap terjaga utuh</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL A: MANAJEMEN SESI KBM -->
+        <div id="m5PanelA" class="card">
+          <div class="card-head">
+            <div>
+              <h2>A. Manajemen Sesi KBM (SIMULASI)</h2>
+              <p class="muted">Daftar seluruh sesi simulasi lokal. Pilih sesi untuk membuka draft presensi, verifikasi ID/QR, dan pemeriksaan guru.</p>
+            </div>
+            <span id="m5ActiveSessionBadge" class="pill info">Belum ada sesi dipilih</span>
+          </div>
+          <div id="m5SessionsEmpty" class="empty-state">
+            Belum ada sesi KBM simulasi. Klik <strong>+ Buat Sesi KBM (SIMULASI)</strong> atau <strong>Buat Dataset Simulasi 15 Peserta</strong> untuk memulai skenario demonstrasi.
+          </div>
+          <div id="m5SessionsTableWrap" class="table-wrap" style="display:none">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID Sesi &amp; Label</th>
+                  <th>Mata Pelajaran &amp; Guru</th>
+                  <th>Kelas &amp; Jadwal</th>
+                  <th>Status Sesi</th>
+                  <th>Statistik Ringkas</th>
+                  <th>Aksi Siklus Sesi</th>
+                </tr>
+              </thead>
+              <tbody id="m5SessionsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- DETAIL SESI AKTIF (10 STATISTIK + PANEL E, C, B/D, F, G, H) -->
+        <div id="m5NoSessionSelected" class="empty-state">
+          Pilih salah satu sesi pada <strong>Panel A</strong> di atas untuk melihat dashboard statistik, notifikasi guru, verifikasi ID/QR, draft presensi, koreksi manual, finalisasi, dan audit trail.
+        </div>
+
+        <div id="m5SessionWorkspace" style="display:none">
+          <!-- 10 KPI STATISTIK SESI PRESENSI -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 id="m5SelSessionTitle">Sesi KBM Terpilih</h2>
+                <p id="m5SelSessionMeta" class="muted">—</p>
+              </div>
+              <div class="badges" style="margin:0">
+                <span class="pill info">SIMULASI</span>
+                <span id="m5SelStatusPill" class="pill partial">SCHEDULED</span>
+              </div>
+            </div>
+            <div class="live-quality-strip cols-5">
+              <div class="q-metric"><div class="muted">Peserta Terdaftar</div><div id="m5StatEnrolled" class="q-val">0</div></div>
+              <div class="q-metric"><div class="muted">Terverifikasi</div><div id="m5StatVerified" class="q-val">0</div></div>
+              <div class="q-metric"><div class="muted">Belum Terverifikasi</div><div id="m5StatUnverified" class="q-val">0</div></div>
+              <div class="q-metric"><div class="muted">Hadir</div><div id="m5StatHadir" class="q-val">0</div></div>
+              <div class="q-metric"><div class="muted">Izin</div><div id="m5StatIzin" class="q-val">0</div></div>
+              <div class="q-metric"><div class="muted">Sakit</div><div id="m5StatSakit" class="q-val">0</div></div>
+              <div class="q-metric"><div class="muted">Alpa</div><div id="m5StatAlpa" class="q-val">0</div></div>
+              <div class="q-metric"><div class="muted">Koreksi Manual</div><div id="m5StatCorrections" class="q-val">0</div></div>
+              <div class="q-metric"><div class="muted">Status Sesi</div><div id="m5StatSessionStatus" class="q-val" style="font-size:13px">—</div></div>
+              <div class="q-metric"><div class="muted">Progres Finalisasi</div><div id="m5StatProgress" class="q-val">0%</div></div>
+            </div>
+          </div>
+
+          <!-- PANEL E: NOTIFIKASI PESERTA BELUM TERCATAT -->
+          <div id="m5PanelE" class="card">
+            <div class="card-head">
+              <div>
+                <h2>E. Notifikasi Peserta Belum Tercatat</h2>
+                <p class="muted">Peserta belum terverifikasi tidak otomatis ditetapkan Alpa sebelum pemeriksaan guru.</p>
+              </div>
+              <span id="m5UnverifiedBadge" class="pill partial">0 Belum Tercatat</span>
+            </div>
+            <div id="m5UnverifiedAlert" class="kbm-alert-box warn">
+              Seluruh peserta sudah terverifikasi.
+            </div>
+            <div id="m5UnverifiedList" class="kbm-unverified-list"></div>
+          </div>
+
+          <div class="grid-2">
+            <!-- PANEL C: VERIFIKASI ID ATAU QR -->
+            <div id="m5PanelC" class="card">
+              <div class="card-head">
+                <div>
+                  <h2>C. Verifikasi ID atau QR Peserta</h2>
+                  <p class="muted">Validasi sesi ACTIVE, peserta aktif, kesesuaian kelas, dan pencegahan duplikasi presensi.</p>
+                </div>
+              </div>
+              <div class="controls" style="margin-top:0">
+                <label class="inline">Sumber
+                  <select id="m5VerifySource" aria-label="Sumber verifikasi">
+                    <option value="ID">ID Peserta</option>
+                    <option value="QR">Payload QR (ID / JSON / QR:...)</option>
+                  </select>
+                </label>
+                <label class="inline" style="flex:1;min-width:190px">Pilih Cepat Peserta Terdaftar
+                  <select id="m5VerifyQuickSelect" aria-label="Pilih peserta terdaftar untuk verifikasi"></select>
+                </label>
+              </div>
+              <div class="controls">
+                <input id="m5VerifyInput" type="text" placeholder="Ketik ID (mis. SIM-014) atau scan payload QR" style="flex:1;min-width:220px" aria-label="Input ID atau payload QR">
+                <button id="m5VerifyBtn" class="primary" type="button">Verifikasi Kehadiran</button>
+              </div>
+              <div class="controls" style="padding-top:8px;border-top:1px solid var(--border)">
+                <button id="m5AutoFaceVerifyBtn" class="primary btn-sm" type="button">Verifikasi Wajah Otomatis (Kamera)</button>
+                <label class="inline" style="font-size:12px">
+                  <input id="m5AutoFacePollChk" type="checkbox">
+                  Polling Otomatis Kamera (tiap 2 dtk saat sesi ACTIVE)
+                </label>
+              </div>
+              <div id="m5VerifyFeedback" class="pose-inline-warn" style="display:none"></div>
+            </div>
+
+            <!-- PANEL F: PEMERIKSAAN DAN KOREKSI GURU (HUMAN-IN-THE-LOOP) -->
+            <div id="m5PanelF" class="card">
+              <div class="card-head">
+                <div>
+                  <h2>F. Pemeriksaan &amp; Koreksi Guru (Human-in-the-Loop)</h2>
+                  <p class="muted">Tentukan Hadir, Izin, Sakit, atau Alpa disertai alasan koreksi wajib.</p>
+                </div>
+                <div class="controls" style="margin:0">
+                  <button id="m5MoveToReviewBtn" class="btn-sm primary" type="button">Buka Pemeriksaan (REVIEW)</button>
+                  <button id="m5BackToActiveBtn" class="btn-sm" type="button">Kembali ACTIVE</button>
+                </div>
+              </div>
+              <div class="form-grid" style="margin-bottom:10px">
+                <label class="field">Peserta Sesi
+                  <select id="m5CorrParticipant" aria-label="Peserta yang dikoreksi"></select>
+                </label>
+                <label class="field">Status Kehadiran Baru
+                  <select id="m5CorrStatus" aria-label="Status kehadiran baru">
+                    <option value="Hadir">Hadir</option>
+                    <option value="Izin">Izin</option>
+                    <option value="Sakit">Sakit</option>
+                    <option value="Alpa">Alpa</option>
+                  </select>
+                </label>
+                <label class="field">Nama Guru Pengampu (Simulasi)
+                  <input id="m5CorrActor" type="text" value="Guru Pengampu (Simulasi)" maxlength="80">
+                </label>
+                <label class="field">Alasan Koreksi Wajib
+                  <input id="m5CorrReason" type="text" placeholder="Contoh: Hadir terlambat / Tanpa keterangan setelah dicek" maxlength="200">
+                </label>
+              </div>
+              <div class="controls" style="margin-top:0;margin-bottom:6px">
+                <button id="m5CorrectSubmitBtn" class="primary" type="button">Simpan Koreksi Manual</button>
+              </div>
+              <div id="m5CorrFeedback" class="pose-inline-warn" style="display:none"></div>
+            </div>
+          </div>
+
+          <!-- PANEL B & D: DAFTAR PESERTA SESI & DRAFT PRESENSI -->
+          <div id="m5PanelBD" class="card">
+            <div class="card-head">
+              <div>
+                <h2>B &amp; D. Daftar Peserta Sesi &amp; Draft Presensi (SIMULASI)</h2>
+                <p class="muted">Menampilkan seluruh peserta sesi beserta status verifikasi otomatis, koreksi guru, dan catatan.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>ID Peserta</th>
+                    <th>Nama</th>
+                    <th>Kelas</th>
+                    <th>Status Verifikasi</th>
+                    <th>Status Kehadiran</th>
+                    <th>Waktu Verifikasi</th>
+                    <th>Sumber Pencatatan</th>
+                    <th>Catatan Guru</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="m5DraftBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PANEL G: FINALISASI PRESENSI -->
+          <div id="m5PanelG" class="card">
+            <div class="card-head">
+              <div>
+                <h2>G. Finalisasi Presensi (Penguncian Backend)</h2>
+                <p class="muted">Sesi harus berada pada status <strong>REVIEW</strong> dan seluruh peserta telah memiliki status kehadiran (0 Belum Diperiksa).</p>
+              </div>
+              <button id="m5FinalizeBtn" class="primary" type="button">Finalisasi Presensi</button>
+            </div>
+            <div id="m5FinalizeSummary" class="modal-meta-grid" style="margin-bottom:0"></div>
+          </div>
+
+          <!-- PANEL H: AUDIT TRAIL APPEND-ONLY -->
+          <div id="m5PanelH" class="card">
+            <div class="card-head">
+              <div>
+                <h2>H. Audit Trail Perubahan (Append-Only · SIMULASI)</h2>
+                <p class="muted">Setiap verifikasi otomatis, perubahan status sesi, dan koreksi manual guru tersimpan permanen tanpa menimpa riwayat sebelumnya.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Waktu</th>
+                    <th>ID Peserta</th>
+                    <th>Jenis Tindakan</th>
+                    <th>Status Lama → Baru</th>
+                    <th>Alasan Perubahan</th>
+                    <th>Aktor Simulasi</th>
+                    <th>Label</th>
+                  </tr>
+                </thead>
+                <tbody id="m5AuditBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MENU 6: DUAL-MODE PROCESSING (D067 FULL) -->
+      <section id="panel-menu-6" class="menu-panel">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Menu 6 — Dual-Mode Processing &amp; Otomatisasi Jadwal KBM</h2>
+              <p class="muted">Mengatur transisi antara <strong>Lab Aktif (AI ON)</strong> dan <strong>Monitoring (AI OFF · hemat CPU/RAM)</strong> sesuai jadwal KBM pesantren tanpa mereset kamera.</p>
+            </div>
+            <button id="m6RefreshBtn" class="btn-sm" type="button">Segarkan Status</button>
+          </div>
+          <p id="m6StatusBox" class="muted">Memuat status mode...</p>
+          <div class="controls">
+            <button id="m6LabActive" class="primary" type="button">Aktifkan Mode Lab Aktif (AI ON)</button>
+            <button id="m6Monitoring" type="button">Aktifkan Mode Monitoring (AI OFF)</button>
+            <button id="m6Stop" class="danger" type="button">Hentikan Kamera (Stopped)</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2>Jadwal Referensi &amp; Evaluasi Otomatis</h2>
+            <p class="muted">Sesi 1 (<code>08.00–09.30</code>) → <strong>lab_active</strong> · Istirahat (<code>09.30–10.00</code>) → <strong>monitoring</strong> · Sesi 2 (<code>10.00–11.30</code>) → <strong>lab_active</strong> · Di luar jam → <strong>monitoring</strong>.</p>
+            <div class="controls">
+              <label class="inline">Simulasi Jam (HH:MM)
+                <input id="m6SimTime" type="time" value="08:15" aria-label="Jam simulasi Dual-Mode">
+              </label>
+              <label class="inline" style="font-size:12px">
+                <input id="m6ApplyEvalChk" type="checkbox" checked>
+                Terapkan ke Engine
+              </label>
+              <button id="m6EvaluateBtn" class="primary" type="button">Evaluasi &amp; Catat Transisi</button>
+            </div>
+            <div class="controls" style="margin-top:0">
+              <button id="m6PresetSesi1Btn" class="btn-sm" type="button">Uji Sesi 1 (08:15)</button>
+              <button id="m6PresetBreakBtn" class="btn-sm" type="button">Uji Istirahat (09:45)</button>
+              <button id="m6PresetNowBtn" class="btn-sm" type="button">Gunakan Jam Sistem Sekarang</button>
+            </div>
+            <div id="m6EvalResult" class="kbm-alert-box ok" style="margin-bottom:0">
+              Menunggu evaluasi jadwal...
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Log Perpindahan Mode (<code>lab_mode_events</code> SQLite)</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Waktu</th>
+                    <th>Dari → Ke</th>
+                    <th>Sumber</th>
+                    <th>Catatan</th>
+                  </tr>
+                </thead>
+                <tbody id="m6EventsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MENU 7: RIWAYAT PENGUJIAN (D068 FULL) -->
+      <section id="panel-menu-7" class="menu-panel">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Menu 7 — Evaluasi Performa CPU vs GPU (Artefak Benchmark Aktual)</h2>
+              <p class="muted">Perbandingan terukur <code>ONNX Runtime CPU 2t FP32</code> vs <code>OpenVINO GPU FP32</code> dari JSON resmi di <code>PROJECT_BRAIN/benchmarks/</code>.</p>
+            </div>
+            <button id="m7RefreshBtn" class="btn-sm" type="button">Segarkan Riwayat</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tahap &amp; Skenario</th>
+                  <th>Tipe</th>
+                  <th>FPS (CPU vs GPU · Speedup)</th>
+                  <th>Latensi Mean / P95 (CPU vs GPU)</th>
+                  <th>RAM/RSS (CPU vs GPU)</th>
+                  <th>Status &amp; Artefak</th>
+                </tr>
+              </thead>
+              <tbody id="m7CpuGpuBody"></tbody>
+            </table>
+          </div>
+          <div style="margin-top:12px">
+            <h3 style="margin:0 0 6px;font-size:14px">Keterbatasan Sistem yang Tercatat</h3>
+            <ul id="m7LimitationsList" class="muted" style="margin:0;padding-left:18px;font-size:12px;line-height:1.6"></ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Riwayat Pengujian Kamera Fisik (CAM-001 s.d. CAM-012) &amp; Ekspor Telemetry</h2>
+              <p class="muted">Menampilkan bukti aktual CAM-001 s.d. CAM-012 serta ekspor telemetry sesi server.</p>
+            </div>
+            <div class="controls" style="margin:0">
+              <a class="btn" href="/api/benchmark.csv">Unduh CSV v1 (18 kolom)</a>
+              <a class="btn" href="/api/benchmark.csv?schema=v2">Unduh CSV v2 (26 kolom)</a>
+              <a class="btn" href="/docs">OpenAPI / Swagger</a>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID &amp; Tanggal</th>
+                  <th>Skenario &amp; Konfigurasi</th>
+                  <th>Status Aktual</th>
+                  <th>Metrik Terukur</th>
+                  <th>Catatan / Keterbatasan</th>
+                  <th>Artefak CSV</th>
+                </tr>
+              </thead>
+              <tbody id="m7CamBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<div id="partDetailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalParticipantTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <h2 id="modalParticipantTitle" style="margin:0;font-size:18px">Detail Peserta Pengujian</h2>
+        <div id="modalParticipantSub" class="muted" style="font-size:12px">Ringkasan identitas uji &amp; pemeriksaan 5 posisi (SQLite lokal)</div>
+      </div>
+      <button id="modalCloseTopBtn" class="btn-sm" type="button" aria-label="Tutup modal">Tutup</button>
+    </div>
+    <div id="modalMetaGrid" class="modal-meta-grid"></div>
+    <h3 style="margin:0 0 8px;font-size:14px">Status Pemeriksaan Kualitas Lima Posisi</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Posisi</th><th>Status</th><th>Mode Verifikasi</th><th>Metrik Kualitas</th></tr>
+        </thead>
+        <tbody id="modalPoseBody"></tbody>
+      </table>
+    </div>
+    <div class="controls" style="justify-content:flex-end;margin-top:16px;margin-bottom:0">
+      <button id="modalCloseBtn" type="button">Tutup</button>
+      <button id="modalEditBtn" type="button">Edit</button>
+      <button id="modalCheckBtn" class="primary" type="button">Cek Kualitas</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL BUAT SESI KBM SIMULASI -->
+<div id="kbmSessionModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="kbmModalTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <h2 id="kbmModalTitle" style="margin:0;font-size:18px">Buat Sesi KBM Baru (SIMULASI)</h2>
+        <div class="muted" style="font-size:12px">Seluruh sesi disimpan ke SQLite lokal terisolasi berlabel SIMULASI.</div>
+      </div>
+      <button id="kbmSessionModalCloseTop" class="btn-sm" type="button">Tutup</button>
+    </div>
+    <form id="kbmSessionForm" novalidate>
+      <div class="form-grid">
+        <label class="field">ID Sesi Unik
+          <input id="kbmFormId" type="text" required placeholder="Mis. KBM-20261219-01">
+        </label>
+        <label class="field">Mata Pelajaran
+          <input id="kbmFormSubject" type="text" required placeholder="Mis. Fiqih / Tahfidz">
+        </label>
+        <label class="field">Guru Pengampu Simulasi
+          <input id="kbmFormTeacher" type="text" required value="Ustadz Simulasi">
+        </label>
+        <label class="field">Kelas Peserta Terdaftar
+          <select id="kbmFormClassSelect" aria-label="Pilih kelas peserta"></select>
+        </label>
+        <label class="field">Tanggal Sesi
+          <input id="kbmFormDate" type="date" required>
+        </label>
+        <label class="field">Preset Jadwal (Penelitian vs Demo)
+          <select id="kbmFormSchedulePreset" aria-label="Preset jadwal KBM">
+            <option value="research_sesi_1">Jadwal Penelitian · Sesi 1 (08.00–09.30)</option>
+            <option value="research_sesi_2">Jadwal Penelitian · Sesi 2 (10.00–11.30)</option>
+            <option value="demo_uas_short">Mode Demonstrasi UAS · Singkat 5 Menit (SIMULASI)</option>
+          </select>
+        </label>
+        <label class="field">Jam Mulai
+          <input id="kbmFormStart" type="time" value="08:00" required>
+        </label>
+        <label class="field">Jam Selesai
+          <input id="kbmFormEnd" type="time" value="09:30" required>
+        </label>
+      </div>
+      <p id="kbmFormScheduleHint" class="muted" style="margin:8px 0">Istirahat penelitian 09.30–10.00 (tidak untuk sesi presensi). Mode Demo UAS hanya untuk simulasi cepat.</p>
+      <div id="kbmFormError" class="pose-inline-warn" style="display:none"></div>
+      <div class="controls" style="justify-content:flex-end;margin-top:14px;margin-bottom:0">
+        <button id="kbmSessionModalCancel" type="button">Batal</button>
+        <button class="primary" type="submit">Simpan Sesi KBM (SCHEDULED)</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL KONFIRMASI MENU 5 (DATASET 15 PESERTA & FINALISASI) -->
+<div id="kbmConfirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="kbmConfirmTitle">
+  <div class="modal-box" style="max-width:520px">
+    <div class="modal-head">
+      <div>
+        <h2 id="kbmConfirmTitle" style="margin:0;font-size:18px">Konfirmasi Tindakan Simulasi</h2>
+        <div id="kbmConfirmSub" class="muted" style="font-size:12px">Konfirmasi eksplisit sebelum eksekusi backend</div>
+      </div>
+      <button id="kbmConfirmCloseTop" class="btn-sm" type="button">Tutup</button>
+    </div>
+    <div id="kbmConfirmBody" style="font-size:13px;line-height:1.55"></div>
+    <div class="controls" style="justify-content:flex-end;margin-top:16px;margin-bottom:0">
+      <button id="kbmConfirmCancelBtn" type="button">Batal</button>
+      <button id="kbmConfirmProceedBtn" class="primary" type="button">Ya, Lanjutkan</button>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
