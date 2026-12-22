@@ -26,3 +26,6 @@ dist/
 build/
 .dart_tool/
 
+# Pytest JUnit XML artifacts
+PROJECT_BRAIN/*.xml
+
